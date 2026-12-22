@@ -163,10 +163,7 @@ test(
       await page.locator('#workspace-links a').evaluateAll((list) => list.map((a) => a.href)),
       urls,
     )
-    assert.match(
-      await page.locator('#workspace-help').textContent(),
-      /复制 Wi-Fi 地址，再切换到 Wi-Fi「Home」/,
-    )
+    assert.match(await page.locator('#workspace-help').textContent(), /切回Wi-Fi「Home」.*打开工作台/)
     await verifyCodes(page, '#workspace-links', urls)
     const copy = page.locator('#workspace-links button').first()
     await copy.click()
@@ -211,7 +208,7 @@ test(
 )
 
 test(
-  '阿拉丁配网页仅解锁后显示公网链接，轮换、断线、清除配置及锁定会同步更新地址和二维码',
+  'Roomii 配网页仅解锁后显示公网链接，轮换、断线、清除配置及锁定会同步更新地址和二维码',
   { skip: !process.env.TEST_BROWSER },
   async (t) => {
     const { page, mock, status, errors, unlock, refresh } = await fixture(t)
@@ -227,8 +224,8 @@ test(
       assert.deepEqual(await links.allTextContents(), urls)
       await verifyCodes(page, container, urls)
     }
-    assert.match(await page.title(), /阿拉丁神灯/)
-    assert.match(await page.locator('#welcome h1').textContent(), /阿拉丁神灯/)
+    assert.match(await page.title(), /Roomii/)
+    assert.match(await page.locator('#welcome h1').textContent(), /Roomii/)
     assert.equal(
       await page.locator('header img[src="/lamp.png"]').evaluate((img) => img.naturalWidth > 0),
       true,
@@ -307,5 +304,27 @@ test(
     await assertLinks([])
     assert.equal(await page.locator('#workspace-links a,#workspace-links canvas').count(), 0)
     assert.deepEqual(errors, [])
+  },
+)
+
+test(
+  '配网完成后切回家庭网络可一键继续，设备名和地址在锁定时清除',
+  { skip: !process.env.TEST_BROWSER },
+  async (t) => {
+    const { page, status, unlock, refresh } = await fixture(t)
+    await unlock()
+    status.host = 'aladdin-12ab34cd.local'
+    Object.assign(status.network, { wired: '10.0.0.32', ip: '10.0.0.33', ssid: '家', result: 'joined' })
+    await refresh()
+    assert.equal(await page.getAttribute('#local-name', 'href'), 'http://aladdin-12ab34cd.local:8787/')
+    assert.equal(await page.getAttribute('#open-workspace', 'href'), 'http://10.0.0.33:8787/')
+    await page.route('**/api/status', (route) => route.abort())
+    await refresh()
+    assert.match(await page.innerText('#summary'), /切回家庭网络/)
+    assert.equal(await page.getAttribute('#open-workspace', 'href'), 'http://10.0.0.33:8787/')
+    await page.click('#lock')
+    await page.locator('#welcome').waitFor()
+    assert.equal(await page.getAttribute('#local-name', 'href'), null)
+    assert.equal(await page.getAttribute('#open-workspace', 'href'), null)
   },
 )

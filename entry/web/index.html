@@ -8,11 +8,11 @@
     />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
-    <meta name="theme-color" content="#080f29" />
-    <meta name="apple-mobile-web-app-title" content="阿拉丁神灯" />
+    <meta name="theme-color" content="#151615" />
+    <meta name="apple-mobile-web-app-title" content="Roomii" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="mobile-web-app-capable" content="yes" />
-    <title>阿拉丁神灯</title>
+    <title>Roomii</title>
     <link rel="manifest" href="/go/app.webmanifest" />
     <link rel="icon" type="image/png" sizes="192x192" href="/go/lamp.png" />
     <link rel="apple-touch-icon" href="/go/lamp.png" />
@@ -21,101 +21,36 @@
     <script src="/go/entry.js" defer fetchpriority="high"></script>
   </head>
   <body>
-    <div class="night" aria-hidden="true">
-      <div class="stars"></div>
-      <div class="moon"></div>
-      <div class="horizon"></div>
-    </div>
+    <div class="night" aria-hidden="true"></div>
     <header><img src="/go/mark.svg" alt="NII" width="43" height="22" />AI Labs</header>
     <main>
       <section aria-labelledby="title" data-state="starting" data-launch>
-        <h1 id="title">阿拉丁神灯</h1>
-        <p class="tagline">你的私人 AI 助理</p>
+        <h1 id="title">Roomii</h1>
         <div class="scene" aria-hidden="true">
-          <div class="halo"></div>
-          <svg class="orbit" width="0" height="0" viewBox="0 0 440 284" fill="none" aria-hidden="true">
-            <g stroke="currentColor">
-              <path opacity=".32" d="M59 127A166 166 0 0 1 381 127" />
-              <path
-                opacity=".46"
-                d="M43 127A182 182 0 0 1 397 127"
-                stroke-linecap="round"
-                stroke-dasharray="1 10"
-              />
-              <path opacity=".38" d="M95 249A169 169 0 0 0 345 249" />
-            </g>
-            <g fill="currentColor">
-              <path d="M220 -11Q222 0 231 1Q222 3 220 14Q218 3 209 1Q218 0 220 -11" />
-              <circle cx="159" cy="12" r="2" />
-              <circle cx="281" cy="12" r="2" />
-              <circle cx="95" cy="249" r="2" />
-              <circle cx="345" cy="249" r="2" />
-            </g>
-          </svg>
-          <div class="float">
-            <div class="lamp">
-              <img
-                src="/go/lamp.svg"
-                alt=""
-                draggable="false"
-                width="440"
-                height="284"
-                fetchpriority="high"
-              />
-              <div class="glint"></div>
-            </div>
-            <svg class="magic" viewBox="0 0 440 284" fill="none">
-              <path pathLength="1" d="M43 126C-13 79 202 135 128 77S216 14 203 42" />
-              <path pathLength="1" d="M43 126C8 91 188 118 113 65S245 6 243 50" />
-              <path pathLength="1" d="M43 126C-8 80 196 123 120 71S205 7 222 34" />
-            </svg>
-            <i class="star"></i><i class="star"></i><i class="star"></i><i class="star"></i
-            ><i class="star"></i>
+          <div class="lamp">
+            <img src="/go/lamp.svg" width="330" height="90" alt="" draggable="false" fetchpriority="high" />
           </div>
-          <div class="wishes"></div>
+          <div class="flow">
+            <img src="/go/horizon.svg" width="180" height="98" alt="" draggable="false" />
+            <svg viewBox="0 0 400 218" fill="#151615">
+              <circle r="11"/><circle r="11"/>
+            </svg>
+          </div>
           <span id="rub" hidden></span>
-          <span class="spark"></span>
-          <span class="spark"></span>
-          <span class="spark"></span>
         </div>
-        <div id="gesture" hidden>
-          <svg
-            class="sweep"
-            viewBox="0 0 138 28"
-            width="138"
-            height="28"
-            fill="none"
-            stroke="currentColor"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M44 14H7l4-4m-4 4 4 4M94 14h37l-4-4m4 4-4 4" opacity=".65" />
-            <path
-              class="finger"
-              stroke-width="1.5"
-              d="M64 15V5a2 2 0 0 1 4 0v7-2a2 2 0 0 1 4 0v3-1a2 2 0 0 1 4 0v2a2 2 0 0 1 4 0v3c0 5-3 8-6 8h-6c-2 0-4-1-5-3l-5-7c-1-2 1-4 3-2l3 3"
-            />
-          </svg>
-          <span id="cue">左右轻擦灯身</span>
-        </div>
+        <p class="tagline">一个住在你家里的 AI。</p>
+        <div id="gesture" hidden><span id="cue">也可在标志上左右滑动连接</span></div>
         <div class="response" role="status" aria-live="polite" aria-atomic="true" hidden>
           <h2 id="status"></h2>
           <p id="message"></p>
         </div>
         <button class="secondary" id="cancel" type="button" hidden>取消连接</button>
-        <button class="action" id="open" type="button" hidden>
-          <svg viewBox="0 0 24 24" width="23" height="23" fill="currentColor" aria-hidden="true">
-            <path
-              d="M9.7 3.5C11 10.4 12.3 11.7 19 13c-6.7 1.3-8 2.6-9.3 9.5C8.4 15.6 7 14.3.4 13c6.6-1.3 8-2.6 9.3-9.5ZM18 0c.8 4.1 1.7 5 5.8 5.8C19.7 6.6 18.8 7.5 18 11.6 17.2 7.5 16.3 6.6 12.2 5.8 16.3 5 17.2 4.1 18 0Z"
-            />
-          </svg>
-          擦一擦，打开阿拉丁神灯
-        </button>
+        <button class="action" id="open" type="button" hidden>打开工作台</button>
         <button class="action" id="direct" type="button" hidden>直接打开工作台</button>
         <button class="action" id="retry" type="button" hidden>重新连接</button>
+        <button class="action" id="local-open" type="button" hidden></button>
         <button class="action" id="bind" type="button" aria-haspopup="dialog" aria-controls="binding" hidden>
-          粘贴固定入口
+          扫码添加设备
         </button>
         <button
           class="secondary"
@@ -140,7 +75,7 @@
           aria-controls="binding"
           hidden
         >
-          管理固定入口
+          管理设备
         </button>
         <p id="notice" role="status" hidden></p>
         <noscript><p>请在支持 JavaScript 的浏览器中打开完整链接。</p></noscript>
@@ -160,9 +95,9 @@
         </svg>
       </button>
       <img src="/go/lamp.png" alt="" width="54" height="54" />
-      <h2 id="guide-title">把神灯放到桌面</h2>
-      <p>安装后，轻点桌面上的神灯就能找到这台盒子。工作台临时地址变了也能用。</p>
-      <button id="install" class="action" type="button" hidden>安装阿拉丁神灯</button>
+      <h2 id="guide-title">将 Roomii 添加到桌面</h2>
+      <p>安装后，轻点桌面上的 Roomii 就能找到这台盒子。工作台临时地址变了也能用。</p>
+      <button id="install" class="action" type="button" hidden>安装 Roomii</button>
       <p id="install-status" role="status" hidden></p>
       <div class="devices">
         <details id="ios" name="device">
@@ -210,9 +145,26 @@
         </svg>
       </button>
       <img src="/go/lamp.png" alt="" width="54" height="54" />
-      <h2 id="binding-title">连接我的神灯</h2>
+      <h2 id="binding-title">连接我的 Roomii</h2>
       <div id="binding-form">
-        <p id="binding-note">在盒子的「设置 → 远程访问」中复制 NII 固定入口，保留 # 和后面的内容。</p>
+        <details id="wifi-setup">
+          <summary>新盒子还没联网？设置家庭 Wi-Fi</summary>
+          <ol>
+            <li>保留本页，在手机 Wi-Fi 设置中连接盒子热点 <strong>Personal-Agent</strong>。提示无网络时选「保持连接」。</li>
+            <li>回到这里，点下方按钮。核对交付卡上的证书指纹，在盒子设置页输入六位管理码，选择家庭 Wi-Fi。</li>
+            <li>配网成功后，手机切回家庭 Wi-Fi，在设置页点「打开工作台」。</li>
+          </ol>
+          <a class="action" id="open-setup" href="https://192.168.4.1/" target="_blank" rel="noopener noreferrer">已连接热点，打开配网页</a>
+          <p class="hint">已插网线？收起此说明，直接扫设备码。</p>
+        </details>
+        <p id="binding-note">在家扫交付卡上的设备码或配网页的工作台码。远程使用请扫 NII 固定入口码。</p>
+        <div id="scan-panel" hidden>
+          <video muted playsinline id="camera" hidden></video>
+          <p id="scan-status" role="status"></p>
+          <label class="outline" for="qr-file">从相册选取二维码</label>
+          <input id="qr-file" type="file" accept="image/*" hidden />
+        </div>
+        <button id="scan" type="button" class="outline">打开相机扫码</button>
         <textarea
           id="link"
           rows="3"
@@ -220,12 +172,13 @@
           autocapitalize="off"
           autocomplete="off"
           spellcheck="false"
-          aria-label="NII 固定入口"
+          aria-label="固定入口或局域网工作台地址"
           aria-describedby="binding-note"
         ></textarea>
         <p id="invalid" role="alert" hidden></p>
-        <p class="hint">仅在本机记住设备标识。请勿粘贴访问码或临时地址。</p>
+        <p class="hint">也可粘贴地址。局域网用 HTTP 直接打开，请先连可信的家庭网络。</p>
         <button id="save" class="action" type="button">保存并使用</button>
+        <button id="forget-local" class="secondary" type="button" hidden>移除局域网设备</button>
         <button id="forget" class="outline" type="button" hidden>忘记本机入口</button>
         <button type="button" id="launch-tools" hidden>启动诊断</button>
       </div>

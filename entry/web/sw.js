@@ -1,10 +1,11 @@
 // This worker belongs to the lamp only. Never handle discovery, proofs, tunnel
 // navigation, workbench data or requests belonging to the rest of the site.
 const prefix = 'nii-lamp-shell-'
-const cacheName = prefix + '10'
+const cacheName = prefix + '13'
 const startup = { '/go/': 'doc', '/go/entry.css': 'css', '/go/entry.js': 'js' }
 const shell = [
   ...Object.keys(startup),
+  '/go/jsQR.js',
   '/go/app.webmanifest',
   '/go/mark.svg',
   '/go/horizon.svg',

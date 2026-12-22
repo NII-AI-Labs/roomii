@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#f5f5fc">
-  <title>阿拉丁神灯 · 盒子设置</title>
+  <meta name="theme-color" content="#faf9f5">
+  <title>Roomii · 盒子设置</title>
 
   <link rel="icon" type="image/png" href="/lamp.png">
   <link rel="apple-touch-icon" href="/lamp.png">
@@ -16,7 +16,7 @@
 <header>
   <div class="brand">
     <img src="/lamp.png" width="44" height="44" alt="">
-    <div><strong>阿拉丁神灯</strong><span>盒子设置</span></div>
+    <div><strong>Roomii</strong><span>盒子设置</span></div>
   </div>
   <button id="lock" class="link" hidden>锁定管理页</button>
 </header>
@@ -24,7 +24,7 @@
   <section id="welcome">
     <div class="welcome-banner">
       <img src="/lamp.png" width="84" height="84" alt="">
-      <h1>阿拉丁神灯</h1>
+      <h1>Roomii</h1>
       <p>盒子设置</p>
     </div>
     <p id="device">正在识别设备…</p>
@@ -52,6 +52,8 @@
     <section id="workspace" hidden aria-labelledby="workspace-title">
       <h2 id="workspace-title">局域网访问</h2>
       <p id="workspace-help"></p>
+      <a id="open-workspace" target="_blank" rel="noopener noreferrer" hidden>打开工作台 ↗</a>
+      <a id="local-name" target="_blank" rel="noopener noreferrer" hidden></a>
       <div id="workspace-links"></div>
       <p class="small" id="workspace-guide">已连接对应网络的设备可直接扫码。请用工作台访问码解锁，配网管理码仅用于此页。</p>
     </section>
@@ -95,7 +97,7 @@
         <details id="known" hidden><summary>已记住的网络</summary><div id="saved"></div></details>
       </section>
     </div>
-    <footer>盒子通电后，可随时连接管理热点，打开 <b>https://192.168.4.1/</b> 查看最新地址。手机提示无法上网时请选择保持连接。<br>设备主机名 <b id="host"></b><span class="signature">阿拉丁神灯 · NII AI Labs</span></footer>
+    <footer>盒子通电后，可随时连接管理热点，打开 <b>https://192.168.4.1/</b> 查看最新地址。手机提示无法上网时请选择保持连接。<br>设备主机名 <b id="host"></b><span class="signature">Roomii · NII AI Labs</span></footer>
   </div>
   <div id="notice" role="alert" hidden></div>
 </main>

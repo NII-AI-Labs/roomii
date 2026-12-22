@@ -1,4 +1,4 @@
-# Install Aladdin Community Edition on RK3528
+# Install Roomii Community Edition on RK3528
 
 [Home](README.en.md) · [中文](INSTALL.md) / **English**
 
@@ -80,7 +80,7 @@ The built-in setup page requires compatible firmware with a hotspot service, net
 
 On compatible devices, join the setup hotspot (default name `Personal-Agent`). Open [device setup](https://192.168.4.1/) and enter the device management code to configure home Wi-Fi. The page shows the workspace URL and QR code. Switch your phone back to the same home network before opening the workspace. Return to the setup page if your router assigns a different address. The setup hotspot serves device settings only.
 
-If you have configured a tunnel, unlock the setup page to find your NII bookmark and the current cpolar URL under **公网访问**. You can save the lamp page to your home screen. Copy the link before leaving the management hotspot, then open it on mobile data. The temporary address disappears when the tunnel disconnects.
+If you have configured a tunnel, unlock the setup page to find your NII bookmark and the current cpolar URL under **公网访问**. You can save the Roomii page to your home screen. Copy the link before leaving the management hotspot, then open it on mobile data. The temporary address disappears when the tunnel disconnects.
 
 Older provisioning services need a one-time upgrade with the full installer for rc.25 or later. Subsequent signed application packages include the setup page assets.
 

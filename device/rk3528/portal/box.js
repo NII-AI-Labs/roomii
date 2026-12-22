@@ -32,6 +32,10 @@ function lock() {
   ++refreshId
   renderRemote(null)
   show('workspace', false)
+  for (const id of ['open-workspace', 'local-name']) {
+    $(id).hidden = true
+    $(id).removeAttribute('href')
+  }
   $('workspace-links').replaceChildren()
   lastSaved = undefined
   lastLinks = ''
@@ -216,7 +220,7 @@ function renderRemote(remote) {
   else if (!direct) hint = '正在等待隧道连接，连上后将自动显示最新地址。'
   else if (!fixed) hint = '点击或扫码打开工作台。地址变化后，可回到本页查看。'
   else if (entry.state !== 'online') hint = '固定入口暂未同步，请先使用当前 cpolar 地址。'
-  else hint = '可将 NII 神灯页添加到桌面，换址后仍可使用。'
+  else hint = '可将 NII Roomii 页添加到桌面，换址后仍可使用。'
   text('remote-help', hint)
 }
 
@@ -226,15 +230,28 @@ function validIP(addr) {
     && !/^(0|127)\./.test(addr) && addr !== '192.168.4.1'
 }
 
-function renderWorkspace(workspace) {
+function renderWorkspace(workspace, hostname) {
   const interfaces = [[net?.ssid ? 'Wi-Fi · ' + net.ssid : 'Wi-Fi', net?.ip], ['有线网络', net?.wired]]
     .filter(([, addr]) => validIP(addr))
   const connected = interfaces.length > 0
   const addresses = interfaces.filter(([, addr]) => workspace?.host === '0.0.0.0' || workspace?.host === addr)
   const wifi = net?.ssid && addresses.some(([, addr]) => addr === net.ip)
-  const instruction = wifi
-    ? '先复制 Wi-Fi 地址，再切换到 Wi-Fi「' + net.ssid + '」，粘贴到浏览器打开。'
-    : '先复制地址，再切换到盒子所在的家庭网络，粘贴到浏览器打开。'
+  const home = wifi ? 'Wi-Fi「' + net.ssid + '」' : '盒子所在的家庭网络'
+  const instruction = '保留本页，手机切回' + home + '，再回到这里点「打开工作台」。'
+  const primary = $('open-workspace')
+  const alias = $('local-name')
+  primary.hidden = alias.hidden = true
+  primary.removeAttribute('href')
+  alias.removeAttribute('href')
+  if (addresses.length && Number.isInteger(workspace.port) && workspace.port > 0 && workspace.port < 65536) {
+    primary.href = 'http://' + addresses[0][1] + ':' + workspace.port + '/'
+    primary.hidden = false
+    if (workspace.host === '0.0.0.0' && /^aladdin-[0-9a-f]{8}\.local$/.test(hostname)) {
+      alias.href = 'http://' + hostname + ':' + workspace.port + '/'
+      alias.textContent = '长期局域网地址 · ' + hostname
+      alias.hidden = false
+    }
+  }
   const joined = net?.result === 'joined' && validIP(net.ip)
   text('summary', !net ? '网络服务启动中' : joined ? 'Wi-Fi 配网成功' : connected ? '盒子已联网' : '请先连接 Wi-Fi')
   show('workspace', connected)
@@ -280,7 +297,7 @@ function render({host, network, workspace, remote, hotspotName, viaHotspot: viaA
   net = network
   viaHotspot = viaAP
   text('host', host)
-  const connected = renderWorkspace(workspace)
+  const connected = renderWorkspace(workspace, host)
   renderRemote(remote)
   badge('netbadge', connected, connected ? '已连接' : '未连接')
   text('wired', net?.wired || '未连接')
@@ -310,6 +327,10 @@ async function refresh() {
   } catch (err) {
     if (current !== refreshId) return
     renderRemote(null)
+    if (unlocked && viaHotspot && !$('open-workspace').hidden) {
+      text('summary', '切回家庭网络后可打开工作台')
+      return
+    }
     if (unlocked) text('summary', '已断开，正在重新连接…')
     if (!renaming && !pendingName) notify(err.message)
   } finally {

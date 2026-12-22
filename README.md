@@ -1,11 +1,11 @@
 <p align="center">
   <sub><img src="docs/logo.svg" width="22" height="22" alt=""></sub>
-  <strong>阿拉丁神灯</strong> · <a href="https://github.com/NII-AI-Labs">NII-AI-Labs</a> · <a href="README.en.md">English</a>
+  <a href="https://nii-ai-labs.com/roomii/"><strong>Roomii</strong></a> · <a href="https://github.com/NII-AI-Labs">NII-AI-Labs</a> · <a href="README.en.md">English</a>
 </p>
 
-![阿拉丁神灯 · 在机顶盒上本地运行的 Personal Agent](docs/aladdin.webp)
+![Roomii · 在机顶盒上本地运行的 Personal Agent](docs/roomii.webp)
 
-<h2 align="center">机顶盒里，住着你的 Personal&nbsp;Agent</h2>
+<h2 align="center">一个住在你家里的 AI。</h2>
 
 <p align="center">
   助理本地运行，个人数据本地保存。<br>
@@ -15,13 +15,13 @@
 <p align="center">
   <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.58"><img src="docs/download.svg" width="96" alt="下载社区版"></a>
   <a href="INSTALL.md"><img src="docs/guide.svg" width="84" alt="安装指南"></a>
-  <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="在闲鱼购买已安装阿拉丁神灯的整机"><img src="docs/xianyu.svg" width="98" alt="闲鱼购买成品"></a><br>
+  <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="在闲鱼购买已安装 Roomii 的整机"><img src="docs/xianyu.svg" width="98" alt="闲鱼购买成品"></a><br>
   <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/aladdin-install.sh">国内下载安装器</a>
 </p>
 
 <p align="center">
-  <strong>拿到预装盒子了？<a href="GUIDE.md">打开图文开箱手册</a></strong> · <a href="https://nii-ai-labs.com/aladdin/guide/">在 NII 官网阅读</a> · <a href="https://nii-ai-labs.com/aladdin/guide/aladdin.pdf">离线 PDF</a><br>
-  <a href="GUIDE.md#wifi">首次设置</a> · <a href="GUIDE.md#channels">通过频道连接</a> · <a href="GUIDE.md#remote">公网访问与桌面安装</a>
+  <strong>拿到预装盒子了？<a href="GUIDE.md">打开图文开箱手册</a></strong> · <a href="https://nii-ai-labs.com/roomii/guide/">在 NII 官网阅读</a> · <a href="https://nii-ai-labs.com/roomii/guide/roomii.pdf">离线 PDF</a><br>
+  <a href="GUIDE.md#wifi">首次设置</a> · <a href="GUIDE.md#internet">05 手机远程使用</a> · <a href="https://nii-ai-labs.com/roomii/android/">下载安卓 APK</a> · <a href="GUIDE.md#iphone">iPhone 添加到主屏幕</a> · <a href="GUIDE.md#channels">频道连接</a>
 </p>
 
 ![桌面工作台展示洱海骑行任务、可交互的手记和可下载的行前清单](docs/assistant.png)
@@ -50,7 +50,7 @@
 
 > 沿洱海西岸慢慢骑半天，挑三站，留点时间喝咖啡。再给我一份能离线看的清单。
 
-手机打开「任务」就能输入需求。点神灯换一组示例，点示例填入草稿，改好后再发送。电脑上也可以填写新任务表单。任务可以浏览网页、检索知识库、运行 Python 和 Bash，生成文档、表格和演示文稿。按名称搜索或按状态筛选，就能回到原任务继续修改。
+手机打开「任务」就能输入需求。点环形图标换一组示例，点示例填入草稿，改好后再发送。电脑上也可以填写新任务表单。任务可以浏览网页、检索知识库、运行 Python 和 Bash，生成文档、表格和演示文稿。按名称搜索或按状态筛选，就能回到原任务继续修改。
 
 ### 管理工作台
 
@@ -79,11 +79,11 @@
 | 内存 | 工作台常驻服务约 149 MiB，来自一次采样 |
 | 任务 | 检索本地知识库、生成和修改 PPT、检查排版、运行 Python 和 Bash |
 
-盒子负责执行任务、管理文件和运行浏览器，**模型推理由你配置的 API 提供**。浏览器、文档转换和并发任务会增加内存占用。尚未验证最低内存要求。
+盒子负责执行任务、管理文件和运行浏览器，**模型推理由你选择的模型服务提供**。浏览器、文档转换和并发任务会增加内存占用。尚未验证最低内存要求。
 
 ## 开始使用
 
-**预装整机**　跟着[开箱手册](GUIDE.md)完成四步，在家就能用。出门后也可以[通过频道联系助理或远程打开工作台](GUIDE.md#internet)。
+**预装整机**　跟着[开箱手册](GUIDE.md)完成前四步，在家就能用。第 05 步介绍如何用 [安卓 App](GUIDE.md#android) 或 [iPhone 网页 App](GUIDE.md#iphone) 远程打开工作台。只需收发消息，可以直接[连接频道](GUIDE.md#channels)。
 
 **自行安装**
 
@@ -145,4 +145,4 @@ AI 浏览器通过盒子直接联网。助理和任务会在各自的浏览器�
 
 本仓库的工具源码、SDK、示例和开发文档采用 [MIT 许可](LICENSE)，可商用。第三方依赖遵循各自许可。仓库不含[社区应用](PERSONAL-LICENSE.txt)核心源码。产品名称、商标、图标、横幅和截图不在工具源码的 MIT 许可范围内。
 
-阿拉丁神灯由 [NII-AI-Labs](https://github.com/NII-AI-Labs) 维护。欢迎通过 [Issues](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues) 反馈问题或提出商业合作联系请求。请勿公开密钥、设备访问码、私人文件、远程地址、个人联系方式或敏感商务信息。
+Roomii 由 [NII-AI-Labs](https://github.com/NII-AI-Labs) 维护。欢迎通过 [Issues](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues) 反馈问题或提出商业合作联系请求。请勿公开密钥、设备访问码、私人文件、远程地址、个人联系方式或敏感商务信息。

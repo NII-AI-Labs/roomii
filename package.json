@@ -3,7 +3,7 @@
   "version": "0.3.0-rc.58",
   "private": true,
   "license": "MIT",
-  "description": "阿拉丁神灯 社区版设备工具与只读 MCP 示例",
+  "description": "Roomii 社区版设备工具与只读 MCP 示例",
   "engines": { "node": ">=22.16" },
   "scripts": {
     "test": "node --test sdk/test/*.test.mjs device/rk3528/portal/tests/portal.test.mjs tests/*.test.mjs",

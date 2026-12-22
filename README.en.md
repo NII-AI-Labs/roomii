@@ -1,11 +1,11 @@
 <p align="center">
   <sub><img src="docs/logo.svg" width="22" height="22" alt=""></sub>
-  <strong>Aladdin</strong> · <a href="https://github.com/NII-AI-Labs">NII-AI-Labs</a> · <a href="README.md">简体中文</a>
+  <a href="https://nii-ai-labs.com/en/roomii/"><strong>Roomii</strong></a> · <a href="https://github.com/NII-AI-Labs">NII-AI-Labs</a> · <a href="README.md">简体中文</a>
 </p>
 
-![Aladdin, a Personal Agent that runs locally on a TV box](docs/aladdin.webp)
+![Roomii, a Personal Agent that runs locally on a TV box](docs/roomii.webp)
 
-<h2 align="center">Your Personal Agent lives on your TV box</h2>
+<h2 align="center">An AI that lives in your home.</h2>
 
 <p align="center">
   Your agent runs locally. Your personal data is stored on the box.<br>
@@ -15,13 +15,13 @@
 <p align="center">
   <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.58"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
   <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="84" alt="Install guide"></a>
-  <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="Buy a TV box with Aladdin preinstalled"><img src="docs/xianyu-en.svg" width="98" alt="Buy a preconfigured box on Xianyu"></a><br>
+  <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="Buy a TV box with Roomii preinstalled"><img src="docs/xianyu-en.svg" width="98" alt="Buy a preconfigured box on Xianyu"></a><br>
   <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/aladdin-install.sh">China mirror</a>
 </p>
 
 <p align="center">
-  <strong>Have a preinstalled box? <a href="GUIDE.en.md">Open the illustrated setup guide</a></strong> · <a href="https://nii-ai-labs.com/en/aladdin/guide/">Read on the NII site</a> · <a href="https://nii-ai-labs.com/en/aladdin/guide/aladdin.pdf">Offline PDF</a><br>
-  <a href="GUIDE.en.md#wifi">First setup</a> · <a href="GUIDE.en.md#channels">Messaging channels</a> · <a href="GUIDE.en.md#remote">Remote workspace and app</a>
+  <strong>Have a preinstalled box? <a href="GUIDE.en.md">Open the illustrated setup guide</a></strong> · <a href="https://nii-ai-labs.com/en/roomii/guide/">Read on the NII site</a> · <a href="https://nii-ai-labs.com/en/roomii/guide/roomii.pdf">Offline PDF</a><br>
+  <a href="GUIDE.en.md#wifi">First setup</a> · <a href="GUIDE.en.md#internet">05 Phone setup</a> · <a href="https://nii-ai-labs.com/en/roomii/android/">Android APK</a> · <a href="GUIDE.en.md#iphone">iPhone web app</a> · <a href="GUIDE.en.md#channels">Messaging channels</a>
 </p>
 
 ![The workspace shows a task list, an illustrated cycling itinerary for Erhai Lake, and a conversation with a downloadable checklist](docs/assistant.png)
@@ -52,7 +52,7 @@ Open More → Schedules to check the next run, change the frequency or pause. Th
 
 > Plan a leisurely half-day ride along the west shore of Erhai Lake. Pick three stops, leave time for coffee and give me a checklist I can use offline.
 
-On your phone, open Tasks and type a request. Tap the lamp for more examples, then tap an example to get a draft you can edit before sending. On desktop, you can also use the new task form. Tasks can browse the web, search your knowledge base, run Python and Bash, and create documents, spreadsheets and presentations. Search by title or filter by status to pick up where you left off.
+On your phone, open Tasks and type a request. Tap the loop icon for more examples, then tap an example to get a draft you can edit before sending. On desktop, you can also use the new task form. Tasks can browse the web, search your knowledge base, run Python and Bash, and create documents, spreadsheets and presentations. Search by title or filter by status to pick up where you left off.
 
 ### Manage your workspace
 
@@ -79,11 +79,11 @@ CNY 230 ÷ [CNY 6,999](https://www.apple.com.cn/newsroom/2026/08/apple-unveils-p
 | Workspace service | About 149 MiB in one idle sample of the service alone |
 | Tasks tested | Searching local documents, creating and editing PowerPoint files, checking layouts, running Python and Bash |
 
-The box runs tasks, manages files and hosts the browser. **You supply the API for model inference.** Browsing, document conversion and concurrent tasks use more memory. We haven’t established a minimum RAM requirement.
+The box runs tasks, manages files and hosts the browser. **Your selected provider handles model inference.** Browsing, document conversion and concurrent tasks use more memory. We haven’t established a minimum RAM requirement.
 
 ## Get started
 
-**Preinstalled box** · Complete the four steps in the [setup guide](GUIDE.en.md). Away from home, you can [chat through a channel or open the full workspace](GUIDE.en.md#internet).
+**Preinstalled box** · Complete steps 01–04 in the [setup guide](GUIDE.en.md) for home use. Follow [step 05](GUIDE.en.md#internet) to use the Android app or iPhone web app remotely. For chat only, you can [connect a messaging channel](GUIDE.en.md#channels).
 
 **Installing the software yourself**
 
@@ -145,4 +145,4 @@ The first time you set up cpolar under **Settings → Remote access**, the optio
 
 The [MIT license](LICENSE) covers the public tools, SDK, examples and developer documentation and permits commercial use. Third-party dependencies retain their own licenses. The [community application](PERSONAL-LICENSE.txt) core source is private. Product names, trademarks, icons, banners and screenshots are outside the tools’ MIT license.
 
-[NII-AI-Labs](https://github.com/NII-AI-Labs) maintains Aladdin. Use [Issues](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues) for feedback or to request a commercial contact. Keep keys, access codes, private files, remote URLs, personal contact details and confidential business information out of public posts.
+[NII-AI-Labs](https://github.com/NII-AI-Labs) maintains Roomii. Use [Issues](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues) for feedback or to request a commercial contact. Keep keys, access codes, private files, remote URLs, personal contact details and confidential business information out of public posts.

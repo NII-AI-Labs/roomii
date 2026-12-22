@@ -23,6 +23,7 @@ const bind = document.querySelector('#bind')
 const forget = document.querySelector('#forget')
 const standalone = matchMedia('(display-mode: standalone)')
 const entry = location.origin + '/go/'
+const localKey = 'nii.go.local.v1'
 const savedKey = 'nii.go.device.v1'
 // The 16-byte unpadded public-key fingerprint has only four legal final characters.
 const validId = (id) => /^[a-zA-Z0-9_-]{21}[AQgw]$/.test(id)
@@ -50,7 +51,7 @@ const launchLabels = {
   browser: '普通浏览器窗口',
   controlled: '离线服务已接管',
   uncontrolled: '离线服务未接管',
-  home: '显示擦灯页',
+  home: '显示连接页',
   hidden: '切到后台',
   visible: '回到前台',
   frozen: '网页冻结',
@@ -59,7 +60,7 @@ const launchLabels = {
   left: '离开入口页面',
   frame: '入口收到绘制回调',
   wake: '长时间挂起后唤醒',
-  refresh: '神灯主动重载入口',
+  refresh: 'Roomii 主动重载入口',
   connect: '开始连接盒子',
   embed: '开始加载内嵌工作台',
   ready: '工作台已就绪',
@@ -182,6 +183,11 @@ function updateActions() {
   guide.hidden = !hasDevice || installedView()
   manage.hidden = !hasDevice || (!installedView() && !savedDevice())
   bind.hidden = hasDevice || panel.dataset.state !== 'error' || validId(location.hash.slice(1))
+  const local = savedLocal()
+  const shortcut = document.querySelector('#local-open')
+  shortcut.hidden = !local || (!hasDevice && bind.hidden) || !['error','idle'].includes(panel.dataset.state)
+  shortcut.textContent = local ? '打开本地 · ' + new URL(local).hostname.replace('.local', '').replace(/^aladdin-/, 'Roomii ') : ''
+  bind.textContent = local ? '管理设备' : '扫码添加设备'
   rub.hidden = gesture.hidden = !idle
   install.hidden = installedView() || (!promptEvent && typeof navigator.install !== 'function')
   workspace?.syncContext()
@@ -474,7 +480,7 @@ function embedWorkspace(id, url, current, restored = false, revealAt = 0) {
   closeWorkspace()
   trace('embed')
   const frame = document.createElement('iframe')
-  frame.title = '阿拉丁神灯工作台'
+  frame.title = 'Roomii 工作台'
   frame.id = 'workspace'
   frame.referrerPolicy = 'no-referrer'
   frame.sandbox =
@@ -525,7 +531,7 @@ function embedWorkspace(id, url, current, restored = false, revealAt = 0) {
     if (!installedView()) {
       // A browser tab is the user's installation surface. Keep it on the
       // fixed origin until they explicitly choose the external workbench.
-      show('external', '此浏览器无法内嵌工作台', '可以先把神灯安装到桌面，或直接打开临时地址。')
+      show('external', '此浏览器无法内嵌工作台', '可以先把 Roomii 安装到桌面，或直接打开临时地址。')
       return
     }
     // Never navigate to a cached tunnel if the frame was slow or incompatible.
@@ -740,7 +746,7 @@ function reset() {
     show(
       'error',
       location.hash ? '固定入口不完整' : '连接你的盒子',
-      '请粘贴盒子的 NII 固定入口。也可以用手机扫描「设置 → 远程访问」里的固定入口二维码。',
+      savedLocal() ? '手机连上家庭网络后即可打开本地工作台。' : '用相机扫交付卡或工作台二维码，也可以粘贴 NII 固定入口。',
     )
     return
   }
@@ -759,14 +765,14 @@ async function connect(event) {
 async function openWorkspace(direct) {
   if (!validId(location.hash.slice(1))) return reset()
   if (navigator.onLine === false) {
-    show('error', offlineTitle, '联网后请重新连接，神灯会查找盒子的最新地址。', true)
+    show('error', offlineTitle, '联网后请重新连接，Roomii 会查找盒子的最新地址。', true)
     return
   }
   trace('connect')
   const ticket = ++run
   const id = location.hash.slice(1)
   const current = () => ticket === run && location.hash.slice(1) === id
-  show('loading', '正在点亮神灯', '正在查找你的盒子…')
+  show('loading', '正在连接 Roomii', '正在查找你的盒子…')
   const revealAt = reduced.matches || direct ? 0 : performance.now() + 720
   // A tunnel can rotate between resolution and proof. Re-resolve once, then wait for a user retry.
   for (let attempt = 0; attempt < 2; attempt++) {
@@ -774,10 +780,10 @@ async function openWorkspace(direct) {
     try {
       const record = await lookup(id)
       if (!current()) return
-      show('loading', '正在点亮神灯', '正在核对设备身份…')
+      show('loading', '正在连接 Roomii', '正在核对设备身份…')
       const { url, embed } = await verify(id, record)
       if (!current()) return
-      show('ready', '神灯已点亮', '正在打开工作台…')
+      show('ready', '已连接 Roomii', '正在打开工作台…')
       if (installedView() && !savedDevice()) remember(id)
       if (!direct && embed) {
         embedWorkspace(id, url, current, false, revealAt)
@@ -854,7 +860,7 @@ function watchLampResume() {
       if (history.state?.lampRepair) return
       history.replaceState({ ...history.state, lampRepair: true }, '')
       reloading = true
-      show('ready', '正在唤醒神灯', '正在重新打开入口…')
+      show('ready', '正在唤醒 Roomii', '正在重新打开入口…')
       trace('refresh')
       location.reload()
     } else if (['ready', 'loading'].includes(panel.dataset.state)) {
@@ -887,7 +893,7 @@ window.addEventListener('appinstalled', () => {
   if (!document.hidden && validId(id) && !savedDevice()) remember(id)
   if (dialog.open) dialog.close()
   updateActions()
-  inform(notice, savedDevice() === id ? '已安装，可从桌面打开神灯' : '已安装，首次打开时请核对固定入口')
+  inform(notice, savedDevice() === id ? '已安装，可从桌面打开 Roomii' : '已安装，首次打开时请核对固定入口')
 })
 standalone.addEventListener?.('change', updateActions)
 
@@ -910,7 +916,7 @@ install.addEventListener('click', async () => {
     const saved = remember(id)
     updateActions()
     dialog.close()
-    inform(notice, saved ? '已确认安装，请从桌面打开神灯' : '请保留固定入口，首次打开时粘贴')
+    inform(notice, saved ? '已确认安装，请从桌面打开 Roomii' : '请保留固定入口，首次打开时粘贴')
   } catch (error) {
     if (error.name !== 'AbortError') inform(installStatus, '请按下方步骤从浏览器菜单安装。')
   }
@@ -1071,26 +1077,42 @@ function installLaunchTools() {
 }
 installLaunchTools()
 
-link.placeholder = entry + '#…'
+const wifiSetup = document.querySelector('#wifi-setup')
+const openSetup = document.querySelector('#open-setup')
+wifiSetup.addEventListener('toggle', () => {
+  if (wifiSetup.open) stopScan()
+})
+link.placeholder = '粘贴固定入口或局域网工作台地址'
 function editBinding() {
+  wifiSetup.open = false
   const current = validId(location.hash.slice(1)) ? entry + location.hash : ''
-  document.querySelector('#binding-title').textContent = current ? '管理固定入口' : '连接我的神灯'
+  document.querySelector('#binding-title').textContent = current ? '管理固定入口' : '连接我的 Roomii'
   link.value = current
   forget.hidden = !savedDevice()
+  document.querySelector('#forget-local').hidden = !savedLocal()
   inform(invalid)
   binding.showModal()
-  if (!current) link.focus()
+  if (!current && !savedLocal()) startScan()
 }
 bind.addEventListener('click', editBinding)
 manage.addEventListener('click', editBinding)
 binding.addEventListener('close', () => {
   link.value = ''
+  stopScan()
 })
 document.querySelector('#save').addEventListener('click', () => {
   const value = link.value.trim()
+  const local = localAddress(value)
+  if (local) {
+    try { localStorage.setItem(localKey, local) } catch {}
+    binding.close()
+    updateActions()
+    location.assign(local)
+    return
+  }
   const id = value.slice(entry.length + 1)
   if (!value.startsWith(entry + '#') || !validId(id)) {
-    inform(invalid, '请粘贴完整的 NII 固定入口，包括 # 后面的设备标识。')
+    inform(invalid, '请用完整的 NII 固定入口，或端口为 8787 的局域网工作台地址。')
     return
   }
   const changed = location.hash !== '#' + id
@@ -1117,7 +1139,7 @@ function endStroke() {
   scene.removeAttribute('data-polish')
   scene.style.removeProperty('--shine-x')
   scene.style.removeProperty('--shine-y')
-  cue.textContent = '左右轻擦灯身'
+  cue.textContent = '也可在标志上左右滑动连接'
 }
 rub.addEventListener('pointerdown', (event) => {
   if (stroke || !event.isPrimary || event.button !== 0 || rub.hidden) return
@@ -1145,7 +1167,7 @@ rub.addEventListener('pointermove', (event) => {
   scene.style.setProperty('--shine-y', ((event.clientY - area.top) / area.height) * 100 + '%')
   if (!stroke.direction && Math.abs(dx) >= distance) {
     stroke.direction = Math.sign(dx)
-    cue.textContent = '往回擦一下'
+    cue.textContent = '往回滑动即可连接'
   }
   scene.dataset.polish = stroke.direction ? 'return' : 'start'
   if (!stroke.direction) return
@@ -1225,3 +1247,144 @@ if ('serviceWorker' in navigator) {
     // Installation and online access still work when offline storage is blocked.
   })
 }
+
+// Never probe a LAN from the public site or send the scanned content to it.
+// Only a deliberate click navigates the top-level browser to a workbench.
+function localAddress(raw) {
+  if (typeof raw !== 'string' || raw.length > 160 || /\s/.test(raw)) return ''
+  const match = /^http:\/\/(aladdin-[0-9a-f]{8}\.local|\d{1,3}(?:\.\d{1,3}){3}):8787\/?(?:#cert=[a-f0-9]{64})?$/.exec(raw)
+  if (!match) return ''
+  const host = match[1]
+  if (!host.endsWith('.local')) {
+    const [a, b] = host.split('.').map(Number)
+    if (host === '192.168.4.1' || host.split('.').some(p => String(+p) !== p || +p > 255) ||
+        !(a === 10 || (a === 192 && b === 168) || (a === 172 && b >= 16 && b <= 31))) return ''
+  }
+  return 'http://' + host + ':8787/'
+}
+function savedLocal() {
+  try { return localAddress(localStorage.getItem(localKey)) } catch { return '' }
+}
+document.querySelector('#local-open').onclick = () => {
+  const url = savedLocal()
+  if (url) location.assign(url)
+}
+document.querySelector('#forget-local').onclick = () => {
+  try { localStorage.removeItem(localKey) } catch { return inform(invalid, '请清除浏览器本站数据。') }
+  binding.close()
+  reset()
+}
+
+const camera = document.querySelector('#camera')
+const scanPanel = document.querySelector('#scan-panel')
+const scanButton = document.querySelector('#scan')
+const scanStatus = document.querySelector('#scan-status')
+const photo = document.querySelector('#qr-file')
+let scanSession = 0, scanTimer, decoder
+function stopScan() {
+  scanSession++
+  clearTimeout(scanTimer)
+  camera.srcObject?.getTracks().forEach(track => track.stop())
+  camera.srcObject = null
+  scanButton.removeAttribute("data-scanning")
+  camera.hidden = scanPanel.hidden = true
+  scanButton.textContent = '打开相机扫码'
+  photo.value = ''
+}
+function readCode(source, width, height) {
+  const canvas = document.createElement('canvas')
+  const scale = Math.min(1, 1100 / Math.max(width, height))
+  canvas.width = Math.round(scale * width)
+  canvas.height = Math.round(scale * height)
+  const ctx = canvas.getContext('2d')
+  ctx.drawImage(source, 0, 0, canvas.width, canvas.height)
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  return window.jsQR(data.data, data.width, data.height, { inversionAttempts: 'dontInvert' })?.data
+}
+function acceptScan(value) {
+  // The setup address is the same for every box. Never save it as a device
+  // or request a LAN URL before the user has joined the hotspot and tapped.
+  if (value === openSetup.href) {
+    stopScan()
+    wifiSetup.open = true
+    openSetup.focus()
+    return true
+  }
+  const local = localAddress(value)
+  const fixed = value?.startsWith(entry + '#') && validId(value.slice(entry.length + 1))
+  if (!local && !fixed) {
+    scanStatus.textContent = '请扫描交付卡、工作台地址或 NII 固定入口二维码。'
+    return false
+  }
+  stopScan()
+  link.value = local || value
+  inform(invalid)
+  document.querySelector('#save').focus()
+  return true
+}
+function loadDecoder() {
+  if (window.jsQR) return Promise.resolve()
+  return decoder ||= new Promise((resolve, reject) => {
+    const script = document.createElement('script')
+    script.src = '/go/jsQR.js'
+    script.onload = resolve
+    script.onerror = () => { decoder = undefined; reject(Error()) }
+    document.head.append(script)
+  })
+}
+async function startScan() {
+  stopScan()
+  const session = scanSession
+  scanPanel.hidden = false
+  scanButton.dataset.scanning = 'true'
+  scanButton.textContent = '关闭扫码'
+  scanStatus.textContent = '请允许使用相机。画面只在本机识别。'
+  try {
+    await loadDecoder()
+    if (session !== scanSession) return
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 } }, audio: false,
+    })
+    if (session !== scanSession) return stream.getTracks().forEach(track => track.stop())
+    camera.srcObject = stream
+    camera.hidden = false
+    await camera.play()
+    if (session !== scanSession) return
+    scanStatus.textContent = '将二维码放在画面中央'
+    function frame() {
+      if (session !== scanSession) return
+      if (camera.readyState >= 2 && camera.videoWidth) {
+        const raw = readCode(camera, camera.videoWidth, camera.videoHeight)
+        if (raw && acceptScan(raw)) return
+      }
+      scanTimer = setTimeout(frame, 250)
+    }
+    frame()
+  } catch {
+    if (session !== scanSession) return
+    stopScan()
+    scanPanel.hidden = false
+    scanStatus.textContent = '无法使用相机。可选取二维码照片，或在下方粘贴地址。'
+  }
+}
+scanButton.onclick = () => scanButton.dataset.scanning ? stopScan() : startScan()
+photo.onchange = async () => {
+  const file = photo.files[0]
+  if (!file) return
+  stopScan()
+  const session = scanSession
+  scanPanel.hidden = false
+  scanStatus.textContent = '正在本机识别…'
+  let image
+  try {
+    await loadDecoder()
+    image = await createImageBitmap(file)
+    if (session === scanSession) acceptScan(readCode(image, image.width, image.height))
+  } catch {
+    if (session === scanSession) scanStatus.textContent = '无法识别图片，请选择清晰的二维码或粘贴地址。'
+  } finally { image?.close() }
+}
+window.addEventListener('pagehide', stopScan)
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && scanButton.dataset.scanning) stopScan()
+})

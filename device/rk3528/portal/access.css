@@ -271,3 +271,29 @@ main {
     font-size: 13px;
   }
 }
+#open-workspace:not([hidden]), #local-name:not([hidden]) {
+  display: block;
+  text-align: center;
+  margin: 12px 0;
+  overflow-wrap: anywhere;
+}
+#open-workspace {
+  text-decoration: none;
+  border-radius: 12px;
+  padding: 14px;
+  color: #fff;
+  font-weight: 600;
+  background: #252440;
+}
+#local-name { font-size: 13px; color: #534597; text-underline-offset: 3px }
+
+/* Also overrides box.css on existing units with the original provisioning service. */
+:root { --purple: #191a18; --muted: #696861; --line: #e3e1da; color: #191a18; background: #faf9f5; }
+body { background: radial-gradient(ellipse at 50% 0, #fff1e4, transparent 62%); }
+.brand img, .welcome-banner img { border-radius: 24%; }
+section, .field, input, select { border-color: var(--line); }
+input, select, .field, .workspace-address { background: #fff; }
+button.primary { background: #191a18; color: white; }
+button.primary:enabled:hover { background: #383935; }
+#workspace a, .link { color: #a93c15; }
+input:focus, select:focus, .field:focus-within { border-color: #e35d28; box-shadow: 0 0 0 3px #f25b2a20; }
