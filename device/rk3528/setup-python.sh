@@ -24,6 +24,7 @@ envdir=$runtime/python
 py=$envdir/bin/python3.13
 "$py" -I -m pip --isolated install --disable-pip-version-check --no-index --find-links="$source_dir/wheels" --no-deps --no-cache-dir -q -r "$(dirname "$0")/python-locked.txt"
 "$py" -I -m pip --isolated check
+"$py" -I -m edge_tts --version
 OPENBLAS_NUM_THREADS=1 "$py" -I - <<'PY'
 import cv2, numpy, pandas, scipy, openpyxl, pptx, docx, pypdf, pdfplumber, matplotlib, reportlab, sklearn, fastapi, cairosvg
 print("Python packages validated")

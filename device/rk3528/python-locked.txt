@@ -31,7 +31,7 @@ curl_cffi==0.15.0
 cycler==0.12.1
 defusedxml==0.7.1
 distro==1.9.0
-edge-tts==7.2.8
+edge-tts==7.4.2
 et_xmlfile==2.0.0
 fastapi==0.167.0
 fastjsonschema==2.22.3

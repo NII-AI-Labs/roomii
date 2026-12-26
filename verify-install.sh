@@ -30,7 +30,12 @@ openssl pkeyutl -verify -rawin -pubin -inkey "$key" -in "$tmp/digest" -sigfile "
   echo '签名不匹配，已停止。' >&2; exit 1;
 }
 # Use the same private copy for verification and extraction, including under sudo.
-cp -- "$pkg" "$tmp/archive"
+if [[ $(uname -s) == Darwin ]]; then
+  # An APFS clone is a private copy, without reserving a second full archive.
+  cp -c -- "$pkg" "$tmp/archive"
+else
+  cp -- "$pkg" "$tmp/archive"
+fi
 digest=$(openssl dgst -sha256 -binary "$tmp/archive" | od -An -v -tx1 | tr -d '[:space:]')
 printf '%s  %s\n' "$digest" "$name" | cmp -s - "$tmp/digest" || {
   echo '文件内容或文件名与签名不符，已停止。' >&2; exit 1;

@@ -3,20 +3,32 @@
   <a href="https://nii-ai-labs.com/roomii/"><strong>Roomii</strong></a> · <a href="https://github.com/NII-AI-Labs">NII-AI-Labs</a> · <a href="README.en.md">English</a>
 </p>
 
-![Roomii · 在机顶盒上本地运行的 Personal Agent](docs/roomii.webp)
+![Roomii · 在家中设备上运行的个人 AI 助理](docs/roomii.webp)
 
 <h2 align="center">一个住在你家里的 AI。</h2>
 
+<p align="center">手机上交代任务，关掉电脑，Roomii 在家继续做。对话和文件保存在你的设备上。</p>
+
+<h3 align="center">一个工作台，支持 5 种 CLI</h3>
+
 <p align="center">
-  助理本地运行，个人数据本地保存。<br>
-  <strong>¥230 自装硬件预算 ≈ Mac mini 的 <a href="#本地部署的硬件预算">1/30</a></strong>
+  <a href="GUIDE.md#cli-codex"><img src="docs/cli/codex.png" alt="Codex" width="30" height="30" align="middle">&nbsp;<strong>Codex</strong></a>&emsp;
+  <a href="GUIDE.md#cli-claude"><img src="docs/cli/claude.svg" alt="Claude Code" width="30" height="30" align="middle">&nbsp;<strong>Claude&nbsp;Code</strong></a>&emsp;
+  <a href="GUIDE.md#cli-antigravity"><img src="docs/cli/antigravity.png" alt="Antigravity" width="30" height="30" align="middle">&nbsp;<strong>Antigravity</strong></a>&emsp;
+  <a href="GUIDE.md#cli-workbuddy"><img src="docs/cli/workbuddy.svg" alt="WorkBuddy" width="30" height="30" align="middle">&nbsp;<strong>WorkBuddy</strong></a>&emsp;
+  <a href="GUIDE.md#cli-doubao"><img src="docs/cli/doubao.png" alt="豆包" width="30" height="30" align="middle">&nbsp;<strong>豆包</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.58"><img src="docs/download.svg" width="96" alt="下载社区版"></a>
+  在输入框上方切换服务和模型，也可以选择 DeepSeek API 或兼容 OpenAI 的自定义接口。<br>
+  <sub>新版 Roomii 整机已预装 5 种 CLI。<a href="INSTALL.md#cli">自行安装</a>需另备所用的 CLI 组件。</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.95"><img src="docs/download.svg" width="96" alt="下载社区版"></a>
   <a href="INSTALL.md"><img src="docs/guide.svg" width="84" alt="安装指南"></a>
-  <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="在闲鱼购买已安装 Roomii 的整机"><img src="docs/xianyu.svg" width="98" alt="闲鱼购买成品"></a><br>
-  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/aladdin-install.sh">国内下载安装器</a>
+  <a href="https://nii-ai-labs.com/roomii/" title="在 Roomii 官网查看闲鱼购买入口"><img src="docs/xianyu.svg" width="98" alt="闲鱼购买成品"></a><br>
+  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.95">v0.3.0-rc.95 · 版本说明</a> · <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/aladdin-install.sh">国内下载安装器</a>
 </p>
 
 <p align="center">
@@ -37,6 +49,12 @@
   <img width="31%" alt="任务列表，搜索历史任务或按状态筛选" src="docs/tasks.png">
   <img width="31%" alt="任务对话中的成果悬浮卡和可下载的行前清单" src="docs/tools.png">
 </p>
+
+### 换个服务，接着做同一个任务
+
+比如，先让 WorkBuddy 把三张表汇总成周报，再从输入框上方切到 Codex，接着说「用刚才的数据画一张趋势图」。文件留在同一个项目里。发送新消息时，Roomii 会把相关上下文交给新服务。已经在执行的任务继续使用提交时选定的服务。
+
+点上面的图标查看各自的登录步骤，在「更多 → 设置 → 模型服务」完成配置。账号或密钥需自备，可用性和费用以服务商为准。[检查 CLI 组件](INSTALL.md#cli) · [图标来源](docs/cli/README.md)
 
 ### 助理 · 持续跟进
 
@@ -88,8 +106,8 @@
 **自行安装**
 
 1. **检查系统**　盒子需要运行兼容的 ARM64 Linux。原厂 Android 不能直接安装。先看[设备要求和联网方式](INSTALL.md)。
-2. **下载并验签**　按[安装指南](INSTALL.md#验证和安装)安装 v0.3.0-rc.58。安装器优先从上海 OSS 下载，失败后自动尝试 GitHub。后续可在工作台[在线更新或上传离线包](INSTALL.md#更新应用)。
-3. **接入模型**　[首次打开工作台](INSTALL.md#第一次进入工作台)后先更换访问码，再到「设置 → 模型服务」填写 API 地址、模型名和密钥，点击「保存并测试模型」。
+2. **下载并验签**　按[安装指南](INSTALL.md#验证和安装)安装 v0.3.0-rc.95。安装器优先从上海 OSS 下载，失败后自动尝试 GitHub。后续可在工作台[在线更新或上传离线包](INSTALL.md#更新应用)。
+3. **接入模型**　[首次打开工作台](INSTALL.md#第一次进入工作台)后先更换访问码，再[登录已安装的 CLI 或配置 API](GUIDE.md#model)。
 
 社区版工作台和助理引擎是**闭源应用**，[个人非商业使用](PERSONAL-LICENSE.txt)免费。设备工具、安装脚本和 SDK 按 [MIT](LICENSE) 开源。
 
@@ -108,8 +126,8 @@
 使用 Node.js 22.16 或更高版本，在电脑上运行温度换算示例。
 
 ```sh
-git clone https://github.com/NII-AI-Labs/personal-agent-live-in-TV.git
-cd personal-agent-live-in-TV/sdk
+git clone https://github.com/NII-AI-Labs/roomii.git
+cd roomii/sdk
 node --test
 node examples/server.mjs
 ```
@@ -145,4 +163,4 @@ AI 浏览器通过盒子直接联网。助理和任务会在各自的浏览器�
 
 本仓库的工具源码、SDK、示例和开发文档采用 [MIT 许可](LICENSE)，可商用。第三方依赖遵循各自许可。仓库不含[社区应用](PERSONAL-LICENSE.txt)核心源码。产品名称、商标、图标、横幅和截图不在工具源码的 MIT 许可范围内。
 
-Roomii 由 [NII-AI-Labs](https://github.com/NII-AI-Labs) 维护。欢迎通过 [Issues](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues) 反馈问题或提出商业合作联系请求。请勿公开密钥、设备访问码、私人文件、远程地址、个人联系方式或敏感商务信息。
+Roomii 由 [NII-AI-Labs](https://github.com/NII-AI-Labs) 维护。欢迎通过 [Issues](https://github.com/NII-AI-Labs/roomii/issues) 反馈问题或提出商业合作联系请求。请勿公开密钥、设备访问码、私人文件、远程地址、个人联系方式或敏感商务信息。

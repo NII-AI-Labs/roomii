@@ -29,7 +29,7 @@ web="$units/nuwa-device.service.d/personal-workspace.conf"
 app="$units/rk-personal-agent.service.d/hotspot.conf"
 sock="$units/rk-pa-hotspot.socket"
 unit="$units/rk-pa-hotspot@.service"
-files=("$ap" "$web" "$app" "$sock" "$unit" "$prefix/hotspot/rename.py" "$etc/portal/"{web.py,index.html,box.js,access.css,lamp.png})
+files=("$ap" "$web" "$app" "$sock" "$unit" "$prefix/hotspot/rename.py" "$etc/portal/"{web.py,index.html,box.js,access.css,lamp.png,welcome.html,probe.hosts})
 for f in "${files[@]}"; do
   if [[ -f $f ]]; then cp -p --parents "$f" "$backup"; fi
 done
@@ -55,7 +55,8 @@ if [[ ! -e $etc/hotspot/ssid ]]; then
   changed_ap=1
 fi
 chmod 644 "$etc/hotspot/ssid"
-install -m644 portal/{web.py,index.html,box.js,access.css,lamp.png} "$etc/portal/"
+install -m644 portal/{web.py,index.html,box.js,access.css,lamp.png,welcome.html,probe.hosts} "$etc/portal/"
+if ! cmp -s "$etc/portal/probe.hosts" "$backup$etc/portal/probe.hosts"; then changed_ap=1; fi
 install -m644 hotspot/rename.py "$prefix/hotspot/"
 cat > "$ap" <<'UNIT'
 [Service]

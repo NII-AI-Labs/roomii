@@ -4,8 +4,8 @@ import { open, rm, statfs } from 'node:fs/promises'
 import { dirname } from 'node:path'
 
 export const MIRROR = 'https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community'
-const github = 'https://github.com/NII-AI-Labs/personal-agent-live-in-TV'
-const raw = 'https://raw.githubusercontent.com/NII-AI-Labs/personal-agent-live-in-TV/main'
+const github = 'https://github.com/NII-AI-Labs/roomii'
+const raw = 'https://raw.githubusercontent.com/NII-AI-Labs/roomii/main'
 export const HEADER = 1024
 export const MAX_SIZE = 192 * 1024 * 1024
 export const FILE = 'aladdin-rk3528.pa-update'

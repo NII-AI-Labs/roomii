@@ -3,20 +3,32 @@
   <a href="https://nii-ai-labs.com/en/roomii/"><strong>Roomii</strong></a> · <a href="https://github.com/NII-AI-Labs">NII-AI-Labs</a> · <a href="README.md">简体中文</a>
 </p>
 
-![Roomii, a Personal Agent that runs locally on a TV box](docs/roomii.webp)
+![Roomii · A personal AI assistant running on your own device](docs/roomii.webp)
 
 <h2 align="center">An AI that lives in your home.</h2>
 
+<p align="center">Give Roomii a task from your phone. It keeps working at home, even when you close your laptop.</p>
+
+<h3 align="center">Five CLIs in one workspace</h3>
+
 <p align="center">
-  Your agent runs locally. Your personal data is stored on the box.<br>
-  <strong>A CNY 230 DIY hardware budget is about <a href="#hardware-budget">1/30</a> the price of a Mac mini.</strong>
+  <a href="GUIDE.en.md#cli-codex"><img src="docs/cli/codex.png" alt="Codex" width="30" height="30" align="middle">&nbsp;<strong>Codex</strong></a>&emsp;
+  <a href="GUIDE.en.md#cli-claude"><img src="docs/cli/claude.svg" alt="Claude Code" width="30" height="30" align="middle">&nbsp;<strong>Claude&nbsp;Code</strong></a>&emsp;
+  <a href="GUIDE.en.md#cli-antigravity"><img src="docs/cli/antigravity.png" alt="Antigravity" width="30" height="30" align="middle">&nbsp;<strong>Antigravity</strong></a>&emsp;
+  <a href="GUIDE.en.md#cli-workbuddy"><img src="docs/cli/workbuddy.svg" alt="WorkBuddy" width="30" height="30" align="middle">&nbsp;<strong>WorkBuddy</strong></a>&emsp;
+  <a href="GUIDE.en.md#cli-doubao"><img src="docs/cli/doubao.png" alt="Doubao" width="30" height="30" align="middle">&nbsp;<strong>Doubao</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.58"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
+  Choose a service and model above the message box. You can also use DeepSeek or an OpenAI-compatible API.<br>
+  <sub>New Roomii devices include all five CLIs. <a href="INSTALL.en.md#cli">Self-hosting?</a> Install the CLI components you need separately.</sub>
+</p>
+
+<p align="center">
+  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.95"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
   <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="84" alt="Install guide"></a>
-  <a href="https://www.goofish.com/item?id=1106529715855&amp;categoryId=125952002" title="Buy a TV box with Roomii preinstalled"><img src="docs/xianyu-en.svg" width="98" alt="Buy a preconfigured box on Xianyu"></a><br>
-  <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/aladdin-install.sh">China mirror</a>
+  <a href="https://nii-ai-labs.com/en/roomii/" title="Find the Xianyu purchase link on the Roomii product page"><img src="docs/xianyu-en.svg" width="98" alt="Buy a preconfigured box on Xianyu"></a><br>
+  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.95">v0.3.0-rc.95 · Release notes</a> · <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/aladdin-install.sh">China mirror</a>
 </p>
 
 <p align="center">
@@ -37,6 +49,12 @@ Start on your phone and close the tab. Your RK3528 TV box keeps working. Open th
   <img width="31%" alt="Tasks with search and status filters" src="docs/tasks.png">
   <img width="31%" alt="Task conversation with a preview card and downloadable checklist" src="docs/tools.png">
 </p>
+
+### Switch providers in the same task
+
+Ask WorkBuddy to turn three spreadsheets into a report. Then choose Codex above the message box and ask for a chart using the same files. Roomii keeps the project files and conversation in one place. It passes relevant context to the next provider when you send a message. A running task keeps the service it started with.
+
+Set up a service under **More → Settings → Model services**. Click a logo above for its sign-in steps. Bring your own account or API key. Availability and charges depend on the provider. [Check CLI components](INSTALL.en.md#cli) · [Icon credits](docs/cli/README.md)
 
 ### Assistant · Follow up over time
 
@@ -88,8 +106,8 @@ The box runs tasks, manages files and hosts the browser. **Your selected provide
 **Installing the software yourself**
 
 1. **Check your system.** You need compatible ARM64 Linux. Stock Android cannot run the installer. See [device and network requirements](INSTALL.en.md).
-2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.58. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).
-3. **Connect your model.** [Open the workspace](INSTALL.en.md#open-the-workspace), change the access code and enter your API base URL, model name and key under Settings → Model services. Save and test the connection.
+2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.95. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).
+3. **Connect a service.** [Open the workspace](INSTALL.en.md#open-the-workspace), change the access code, then [sign in to an installed CLI or configure an API](GUIDE.en.md#model).
 
 The workspace and assistant engine are **closed source** and free for [personal, noncommercial use](PERSONAL-LICENSE.txt). The device tools, installer and SDK are open source under the [MIT license](LICENSE).
 
@@ -108,8 +126,8 @@ The workspace and assistant engine are **closed source** and free for [personal,
 Try the temperature converter on any computer with Node.js 22.16 or later.
 
 ```sh
-git clone https://github.com/NII-AI-Labs/personal-agent-live-in-TV.git
-cd personal-agent-live-in-TV/sdk
+git clone https://github.com/NII-AI-Labs/roomii.git
+cd roomii/sdk
 node --test
 node examples/server.mjs
 ```
@@ -145,4 +163,4 @@ The first time you set up cpolar under **Settings → Remote access**, the optio
 
 The [MIT license](LICENSE) covers the public tools, SDK, examples and developer documentation and permits commercial use. Third-party dependencies retain their own licenses. The [community application](PERSONAL-LICENSE.txt) core source is private. Product names, trademarks, icons, banners and screenshots are outside the tools’ MIT license.
 
-[NII-AI-Labs](https://github.com/NII-AI-Labs) maintains Roomii. Use [Issues](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues) for feedback or to request a commercial contact. Keep keys, access codes, private files, remote URLs, personal contact details and confidential business information out of public posts.
+[NII-AI-Labs](https://github.com/NII-AI-Labs) maintains Roomii. Use [Issues](https://github.com/NII-AI-Labs/roomii/issues) for feedback or to request a commercial contact. Keep keys, access codes, private files, remote URLs, personal contact details and confidential business information out of public posts.

@@ -13,7 +13,7 @@ from aiohttp import web
 
 class Portal(IsolatedAsyncioTestCase):
     async def asyncSetUp(self):
-        with patch.object(Path, 'read_text', side_effect=['factory', '012345']):
+        with patch.object(Path, 'read_text', side_effect=['factory', '012345', FileNotFoundError()]):
             portal = runpy.run_path(str(Path(__file__).parents[1] / 'web.py'))
         self.api = portal['api']
         self.local = portal['local']
@@ -29,6 +29,44 @@ class Portal(IsolatedAsyncioTestCase):
         self.api.__globals__.update(LISTENER=self.listener, PORTAL_SOCKET=self.portal_socket)
         self.static = portal['static']
         self.cookies = {}
+
+    async def test_only_ap_http_probes_get_a_fixed_public_landing_page(self):
+        env = self.api.__globals__
+        self.assertFalse(env['WELCOME'])
+        env['PROBE_HOSTS'], env['WELCOME'] = env['load_welcome'](Path(__file__).parents[1])
+        handler = AsyncMock()
+
+        async def send(host, path, *, remote='192.168.4.25', addr='192.168.4.1', method='GET', tls=False):
+            req = SimpleNamespace(host=host, path=path, secure=tls, remote=remote, method=method,
+                                  transport=SimpleNamespace(get_extra_info=lambda _: (addr, 443 if tls else 80)))
+            return await self.local(req, handler)
+
+        for host, path in (('captive.apple.com', '/hotspot-detect.html'), ('www.apple.com', '/library/test/success.html'),
+                           ('connectivitycheck.gstatic.com:80', '/generate_204'), ('connect.rom.miui.com', '/generate_204'),
+                           ('connectivitycheck.platform.hicloud.com', '/generate_204'), ('www.msftconnecttest.com', '/connecttest.txt')):
+            r = await send(host, path)
+            self.assertEqual((r.status,r.headers['Location']), (302, 'http://192.168.4.1/setup'))
+            self.assertFalse(r.cookies)
+        page = await send('192.168.4.1', '/setup')
+        self.assertEqual(page.status, 200)
+        self.assertIn('href="https://192.168.4.1/"', page.text)
+        self.assertEqual(page.headers['Cache-Control'], 'no-store')
+        self.assertNotRegex(page.text, r'<(?:form|input|script)|012345|/api/')
+        self.assertFalse(page.cookies)
+        for kwargs in ({'addr':'10.0.0.1'}, {'remote':'10.0.0.2'}, {'method':'POST'}, {'tls':True}):
+            with self.assertRaises(web.HTTPForbidden):
+                await send('captive.apple.com','/hotspot-detect.html', **kwargs)
+        for host,path in (('example.org','/generate_204'), ('captive.apple.com','/api/info'),
+                          ('captive.apple.com.evil.invalid','/hotspot-detect.html')):
+            with self.assertRaises(web.HTTPForbidden):
+                await send(host, path)
+        with self.assertRaises(web.HTTPForbidden):
+            await send('192.168.4.1','/api/unlock',method='POST')
+        with self.assertRaises(web.HTTPFound) as redirect:
+            await send('192.168.4.1','/')
+        self.assertEqual(redirect.exception.location, 'https://192.168.4.1/')
+        handler.assert_not_awaited()
+        self.network.assert_not_awaited()
 
     async def test_listener(self):
         await self.post('unlock', {'key': '012345'})

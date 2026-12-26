@@ -23,8 +23,46 @@ SSID_FILE = Path('/etc/rk-personal-agent/hotspot/ssid')
 HOTSPOT_SOCKET = '/run/rk-pa-hotspot.sock'
 ADMIN = (CONFIG / 'admin-key').read_text().strip().encode()
 COOKIE = '__Host-nuwa-box'
+AP_ADDR = '192.168.4.1'
+AP_NET = ipaddress.ip_network('192.168.4.0/24')
+WELCOME_URL = 'http://' + AP_ADDR + '/setup'
+PROBE_PATHS = frozenset(('/hotspot-detect.html', '/library/test/success.html',
+                         '/generate_204', '/gen_204', '/connecttest.txt', '/ncsi.txt'))
 PRIVATE = [ipaddress.ip_network(s) for s in ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16', '127.0.0.0/8')]
 sessions, failures = {}, {}
+
+
+def load_welcome(folder):
+    # Missing firmware assets must never prevent manual HTTPS setup.
+    try:
+        rows = (folder / 'probe.hosts').read_text(encoding='ascii').splitlines()
+        hosts = {parts[1] for row in rows if len(parts := row.split()) == 2 and parts[0] == AP_ADDR}
+        return hosts, (folder / 'welcome.html').read_bytes()
+    except (OSError, ValueError):
+        return set(), b''
+
+
+PROBE_HOSTS, WELCOME = load_welcome(INSTALLED_PORTAL)
+
+
+def captive(request, addr):
+    # The OS detects a portal over plain HTTP. Only serve a static introduction
+    # here, never the admin form, device identity, scripts, or management API.
+    if (not WELCOME or request.secure or addr != AP_ADDR or
+            request.method not in ('GET', 'HEAD') or ipaddress.ip_address(request.remote) not in AP_NET):
+        return None
+    host = request.host.lower().removesuffix(':80').rstrip('.')
+    if host in PROBE_HOSTS and request.path in PROBE_PATHS:
+        return web.Response(status=302, headers={'Location': WELCOME_URL, 'Cache-Control': 'no-store',
+                                                 'Referrer-Policy': 'no-referrer'})
+    if host == AP_ADDR and request.path == '/setup':
+        return web.Response(body=WELCOME, content_type='text/html', charset='utf-8', headers={
+            'Cache-Control': 'no-store',
+            'Content-Security-Policy': "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; "
+                                       "form-action 'none'; frame-ancestors 'none'",
+            'Referrer-Policy': 'no-referrer', 'X-Content-Type-Options': 'nosniff',
+        })
+    return None
 
 
 def clean_ssid(value):
@@ -154,7 +192,7 @@ async def status(request):
     net, remote = await asyncio.gather(call('network', 'status'), remote_status())
     return dict(name=NAME, host=HOST, hotspotName=hotspot_name(), workspace=workspace_listener(),
                 remote=remote,
-                viaHotspot=request.transport.get_extra_info('sockname')[0] == '192.168.4.1',
+                viaHotspot=request.transport.get_extra_info('sockname')[0] == AP_ADDR,
                 network=net if isinstance(net, dict) and 'error' not in net else None)
 
 
@@ -193,7 +231,7 @@ async def api(request):
         key = data.get('key')
         if not isinstance(key, str) or not hmac.compare_digest(ADMIN, key.strip().lower().encode()):
             attempts.append(now)
-            return reply(error='管理码不正确，请查看随盒管理卡')
+            return reply(error='管理码不正确，请查看盒底的设备管理码')
         attempts.clear()
         if len(sessions) >= 32:
             del sessions[next(iter(sessions))]
@@ -242,6 +280,9 @@ async def local(request, handler):
     if not request.remote or not any(ipaddress.ip_address(request.remote) in net for net in PRIVATE):
         raise web.HTTPForbidden()
     addr = request.transport.get_extra_info('sockname')[0]
+    welcome = captive(request, addr)
+    if welcome is not None:
+        return welcome
     if request.host.lower() not in (HOST, addr):
         raise web.HTTPForbidden()
     if not request.secure:

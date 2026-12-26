@@ -2,43 +2,86 @@
 
 [返回项目](README.md) · [在线阅读](https://nii-ai-labs.com/roomii/guide/) · [English](GUIDE.en.md)
 
-给盒子通电，准备好手机、交付卡和家庭 Wi-Fi 密码。六位管理码见交付卡或盒底。
+准备好手机和交付卡。只需选择一种联网方式和一种打开方式。
 
-[下载离线 PDF](https://nii-ai-labs.com/roomii/guide/roomii.pdf) · 建议先保存，连上盒子热点后也能查看。
+[下载离线 PDF](https://nii-ai-labs.com/roomii/guide/roomii.pdf) · 连盒子热点前可以先保存。
 
 <a id="wifi"></a>
 
-## 01 连接你的盒子
+## 01 盒子怎么联网？
 
-**已插网线**　手机连家庭 Wi-Fi，在安卓 App 点选盒子，或用相机、[Roomii 网页](https://nii-ai-labs.com/go/)扫「设备码」。直接到第 03 步。
+**网线连接（推荐）**　把盒子放在路由器旁，用网线连接盒子和路由器的 LAN 口，再接通电源。手机连同一路由器的 Wi-Fi。
 
-**安卓配网**　在 App 扫「设备码」，选「设置家庭 Wi-Fi」，允许连接热点，输入管理码。
-
-**网页配网**　连 **Personal-Agent**，无网络也保持连接。用手机相机扫「网页配网码」或[点此打开配网页](https://192.168.4.1/)，核对卡上证书指纹后输入管理码。
+**Wi-Fi 连接**　不方便拉网线时，给盒子接通电源，准备好家庭 Wi-Fi 密码和交付卡上的 6 位设备管理码。
 
 <a id="network"></a>
 
-## 02 让盒子连上家里的 Wi-Fi
+## 02 用什么打开工作台？
 
-在「设置 Wi-Fi」选家庭网络，输入密码，点「连接并保存」。成功后保留本页。
+按上面选的联网方式，只展开一种操作方法。安卓手机也可以直接用网页。
+
+### A · 网线连接
 
 <details>
-<summary>如果浏览器打不开设备名，怎样用 IP 地址？</summary>
+<summary>安卓 App</summary>
 
-<p align="center"><a href="docs/guide/address.png"><img src="docs/guide/address.png" width="288" alt="请复制自己盒子上的 Wi-Fi 地址。图中地址和二维码仅作示例。"></a></p>
+1. 手机连家庭 Wi-Fi，[下载安装 Roomii](https://nii-ai-labs.com/roomii/android/)（安卓 10 及以上），打开 App。
+2. 在发现的设备中点选自己的盒子，核对交付卡上的编号，点「连接」。
+3. 没找到？点「扫码添加设备」，扫交付卡上的**设备码**。若出现选择，点「已联网，连接」。
+
+</details>
+
+<details>
+<summary>网页（iPhone、安卓均可）</summary>
+
+1. 手机连家庭 Wi-Fi，用系统相机扫交付卡上的**设备码**，在浏览器打开工作台。
+2. 相机无法打开？在 [Roomii 网页](https://nii-ai-labs.com/go/)点「扫码添加设备 → 打开相机扫码」，扫同一个码，核对地址后点「保存并使用」。
+
+</details>
+
+### B · Wi-Fi 连接
+
+<details>
+<summary>安卓 App</summary>
+
+1. [下载安装 Roomii](https://nii-ai-labs.com/roomii/android/)（安卓 10 及以上）。打开 App，点「扫码添加设备」，扫交付卡上的**设备码**。
+2. 选「设置家庭 Wi-Fi → 连接盒子热点」，按系统提示允许连接。
+3. 输入 **6 位设备管理码**，点「查看家庭 Wi-Fi」。选家里的网络，输入 Wi-Fi 密码，点「连接家庭 Wi-Fi」。
+4. 看到「配网成功」，确认手机已切回家庭 Wi-Fi，再点「打开工作台」。
+
+</details>
+
+<details>
+<summary>网页（iPhone、安卓均可）</summary>
+
+1. 手机打开 Wi-Fi 设置，连接盒子热点 **Personal-Agent**。无需密码，提示“无互联网”时选择保持连接。
+2. 在弹出的 Roomii 页面点「**开始配网**」。若只看到「登录网络」通知，先点开。没弹出或打不开时，在手机浏览器打开 [https://192.168.4.1/](https://192.168.4.1/)，也可用手机相机扫手册上的**网页配网码**。
+3. 核对配网页证书指纹（见交付卡或盒底设备码链接的 `#cert=` 后），无法确认时请停止。输入盒底 **6 位设备管理码**，点「进入设置」。选择家庭 Wi-Fi，输入密码，点「连接并保存」。
+4. 看到「配网成功」后，手机切回家庭 Wi-Fi，再回到这个页面点「打开工作台」。若窗口已关闭，用手机相机扫盒底**设备码**。
+
+</details>
+
+<details>
+<summary>打不开工作台？在配网页查看局域网地址</summary>
+
+手机连盒子热点 Personal-Agent，扫「网页配网码」。核对交付卡上的证书指纹后，输入管理码。复制「有线网络」或「Wi-Fi」下的工作台地址，切回家庭 Wi-Fi 后在浏览器打开。
+
+<p align="center"><a href="docs/guide/address.png"><img src="docs/guide/address.png" width="288" alt="复制自己盒子的工作台地址。图中的地址和二维码仅作示例。"></a></p>
 </details>
 
 <a id="unlock"></a>
 
-## 03 手机切回家庭 Wi-Fi，打开工作台
+## 03 解锁工作台
 
-点「**打开工作台**」，用**设备访问码**解锁。初始码通常为 `12345`，请在「更多 → 设置 → 设备」修改。
+看到「打开工作台」和访问码输入框，就说明手机已经连上盒子。输入**设备访问码**，点「解锁」。初始码通常是 `12345`，改过就用新码。
+
+第一次解锁后，到「更多 → 设置 → 设备」修改访问码。交付卡上的 6 位管理码只在配网时使用。
 
 <a id="model"></a>
 
 ## 04 选一个模型服务，和助理打个招呼
 
-在「更多 → 设置 → 模型服务」任选一种。看重响应速度，推荐 DeepSeek API。已安装对应组件的盒子也可以用账号登录。
+在「更多 → 设置 → 模型服务」任选一种。看重响应速度，推荐 DeepSeek API。新版出厂盒子已装好五种 CLI。自装或旧版设备如缺少组件，请先补齐。
 
 <details open>
 <summary>DeepSeek API</summary>
@@ -47,6 +90,8 @@
 
 </details>
 
+<a id="cli-workbuddy"></a>
+
 <details>
 <summary>WorkBuddy</summary>
 
@@ -54,10 +99,39 @@
 
 </details>
 
+<a id="cli-doubao"></a>
+
 <details>
 <summary>豆包</summary>
 
-用电脑打开工作台，点「登录豆包」。用手机上的豆包 App 扫码确认。首次准备可能需要几分钟。
+RK3528 版使用第三方 ARM64 移植组件，目前为实验功能。确认信任该组件后，用电脑打开工作台，点「登录豆包」。用手机上的豆包 App 扫码确认。首次准备可能需要几分钟。
+
+</details>
+
+<a id="cli-codex"></a>
+
+<details>
+<summary>Codex</summary>
+
+点「去登录」，复制设备码，打开授权页，用 ChatGPT 账号确认。返回工作台后选择模型。
+
+</details>
+
+<a id="cli-claude"></a>
+
+<details>
+<summary>Claude Code</summary>
+
+在 Claude Code 卡片中填入 Anthropic API Key，验证后选择模型。
+
+</details>
+
+<a id="cli-antigravity"></a>
+
+<details>
+<summary>Antigravity</summary>
+
+打开 Google 授权页，用有使用资格的账号登录。将授权码粘贴回工作台并提交。
 
 </details>
 
@@ -72,7 +146,7 @@
 
 <a id="internet"></a>
 
-## 05 把 Roomii 装到手机上，出门也能用
+## 05 出门也想用 Roomii？（可选）
 
 让家里的盒子保持通电、联网。想在外面打开完整工作台，先取得自己的固定入口，再按手机系统安装。只需收发消息？可跳到[频道连接](#channels)。
 
@@ -136,11 +210,11 @@
 
 **工作台地址忘了？** 用安卓 App 重新查找，或扫「设备码」。没有设备码或路由器不支持设备名时，可连回盒子热点查看 IP。访客网络隔离和部分 VPN 会影响局域网访问。
 
-**只有地址、模型名称和密钥三个输入框？** 旧版请按服务商说明填写，点「保存并测试模型」。如果 WorkBuddy 或豆包提示未安装，需要另装对应组件。
+**只有地址、模型名称和密钥三个输入框？** 旧版请按服务商说明填写，点「保存并测试模型」。如果提示 CLI 未安装，请补齐对应组件。
 
 **在外面打不开工作台？** 检查盒子仍在线、固定入口已同步。重置过入口时，请重新复制完整链接并在手机上更新。
 
-**安卓 App 扫哪个码？** 在家扫「设备码」，远程扫「NII 固定入口」码。「网页配网码」请用手机相机扫。
+**安卓 App 扫哪个码？** 在 App 里配网或连接本地工作台都扫「设备码」，远程扫「NII 固定入口」码。「网页配网码」请用手机相机扫。
 
 **iPhone 找不到「添加到主屏幕」？** 在 Safari 点「共享」，滑到底部，在「编辑操作」里添加。[查看 Apple 说明](https://support.apple.com/zh-cn/guide/iphone/iphea86e5236/ios)
 
@@ -150,4 +224,4 @@
 
 请妥善保管访问码、密钥和私人链接。模型服务会收到任务所需的内容，可能产生费用。开启公网访问后，流量由 cpolar 转发。启用固定入口会向 NII 登记设备公钥和公网地址。
 
-[自行安装](INSTALL.md) · [反馈问题](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues)
+[自行安装](INSTALL.md) · [反馈问题](https://github.com/NII-AI-Labs/roomii/issues)

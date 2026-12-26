@@ -1,0 +1,18 @@
+# Exact HTTP connectivity-check names, shared with the AP-only dnsmasq.
+# No wildcard, resolver upstream or external zone. Keep this list small.
+192.168.4.1 captive.apple.com
+192.168.4.1 www.apple.com
+192.168.4.1 connectivitycheck.gstatic.com
+192.168.4.1 connectivitycheck.gstatic.cn
+192.168.4.1 connectivitycheck.android.com
+192.168.4.1 clients3.google.com
+192.168.4.1 www.google.com
+192.168.4.1 www.google.cn
+192.168.4.1 connectivitycheck.platform.hicloud.com
+192.168.4.1 connect.rom.miui.com
+192.168.4.1 wifi.vivo.com.cn
+192.168.4.1 wifi.vivo.com
+192.168.4.1 conn1.oppomobile.com
+192.168.4.1 conn2.oppomobile.com
+192.168.4.1 www.msftconnecttest.com
+192.168.4.1 www.msftncsi.com

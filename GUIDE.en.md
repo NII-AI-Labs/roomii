@@ -2,69 +2,143 @@
 
 [Back to the project](README.en.md) · [Read online](https://nii-ai-labs.com/en/roomii/guide/) · [简体中文](GUIDE.md)
 
-Plug in the box. Have your phone, delivery card and home Wi-Fi password ready. Find the six-digit management code on the card or box.
+Have your phone and delivery card ready. Choose how to connect the box, then how to open the workspace.
 
-[Download the offline PDF](https://nii-ai-labs.com/en/roomii/guide/roomii.pdf) · Save it before switching to the box’s hotspot.
+[Download the offline PDF](https://nii-ai-labs.com/en/roomii/guide/roomii.pdf) · Save it before joining the hotspot.
 
 <a id="wifi"></a>
 
-## 01 Connect to your box
+## 01 How will the box get online?
 
-**Ethernet** — On home Wi-Fi, pick the box in the app or scan 设备码 with your camera or [online](https://nii-ai-labs.com/go/). Go to step 03.
+**Ethernet (recommended)** Put the box beside your router. Connect it to a LAN port with an Ethernet cable, then plug in the power. Join the same router’s Wi-Fi on your phone.
 
-**Android** — Scan 设备码 in the app. Tap 设置家庭 Wi-Fi, allow the connection and enter the management code.
-
-**Browser** — Join **Personal-Agent** and stay connected. Scan 网页配网码 or [open setup](https://192.168.4.1/). Check the certificate fingerprint on the card and enter the management code.
+**Wi-Fi** If a cable would be awkward, power on the box. Find your home Wi-Fi password and the six-digit management code on your card.
 
 <a id="network"></a>
 
-## 02 Connect the box to home Wi-Fi
+## 02 How will you open the workspace?
 
-In 设置 Wi-Fi, select home Wi-Fi, enter the password and tap 连接并保存. Keep the tab open.
+Under your connection type, open just one option. Android phones can also use a browser.
+
+### A · Ethernet
 
 <details>
-<summary>Where do I copy the workspace address?</summary>
+<summary>Android app</summary>
 
-<p align="center"><a href="docs/guide/address.png"><img src="docs/guide/address.png" width="288" alt="Copy the Wi-Fi address shown on your own box. The address and QR code here are examples."></a></p>
+1. Join home Wi-Fi on your phone. [Install Roomii](https://nii-ai-labs.com/en/roomii/android/) (Android 10+) and open the app.
+2. Select the nearby box, check its ID against your card and tap 连接.
+3. No box listed? Tap 扫码添加设备 and scan **设备码** on the card. Choose 已联网，连接 if asked.
+
+</details>
+
+<details>
+<summary>Browser (iPhone or Android)</summary>
+
+1. On home Wi-Fi, scan **设备码** with your phone camera and open the link in a browser.
+2. If the camera won’t open the link, visit [Roomii](https://nii-ai-labs.com/go/), tap 扫码添加设备 → 打开相机扫码 and scan the same code. Check the address and tap 保存并使用.
+
+</details>
+
+### B · Wi-Fi
+
+<details>
+<summary>Android app</summary>
+
+1. [Install Roomii](https://nii-ai-labs.com/en/roomii/android/) (Android 10+). Tap 扫码添加设备 and scan **设备码** on the card.
+2. Choose 设置家庭 Wi-Fi → 连接盒子热点. Allow the temporary hotspot connection.
+3. Enter the **six-digit management code**. Tap 查看家庭 Wi-Fi, choose your network, enter its password and tap 连接家庭 Wi-Fi.
+4. When you see 配网成功, check your phone is back on home Wi-Fi and tap 打开工作台.
+
+</details>
+
+<details>
+<summary>Browser (iPhone or Android)</summary>
+
+1. Join **Personal-Agent** in your phone’s Wi-Fi settings. No password is needed. Stay connected if warned there’s no internet.
+2. Tap **开始配网** on the Roomii welcome screen. If you see a network sign-in notification, tap it first. If the page fails to open, visit [https://192.168.4.1/](https://192.168.4.1/) in your browser or use your phone camera to scan **网页配网码** in the booklet.
+3. Check the certificate fingerprint against your card or the value after `#cert=` in the device QR link. Stop if you can’t verify it. Enter the **six-digit management code** on the bottom label and tap 进入设置. Select home Wi-Fi, enter its password and tap 连接并保存.
+4. Once you see 配网成功, switch back to home Wi-Fi, return to the page and tap 打开工作台. If the window closed, scan the **device QR code** on the bottom label with your camera.
+
+</details>
+
+<details>
+<summary>Can’t open the workspace? Find its local address</summary>
+
+Join Personal-Agent and scan 网页配网码. Verify the certificate fingerprint on your card before entering the management code. Copy the address under Ethernet (有线网络) or Wi-Fi. Switch back to home Wi-Fi and paste the address into your browser.
+
+<p align="center"><a href="docs/guide/address.png"><img src="docs/guide/address.png" width="288" alt="Copy your own workspace address. The address and QR code shown here are examples."></a></p>
 </details>
 
 <a id="unlock"></a>
 
-## 03 Switch your phone back to home Wi-Fi
+## 03 Unlock the workspace
 
-Tap 打开工作台. Unlock with the **access code** (usually `12345`). Change it in More → Settings → Device.
+At 打开工作台, enter your **device access code** (usually `12345` on a new box) and tap 解锁.
+
+Change the default in More → Settings → Device. The six-digit management code is only for network setup.
 
 <a id="model"></a>
 
 ## 04 Choose a service and say hello
 
-Choose one under More → Settings → Model services (更多 → 设置 → 模型服务). For speed, try DeepSeek API first. Account sign-in requires the corresponding component on the box.
+Go to 更多 → 设置 → 模型服务. New factory builds include all five CLIs. Other boxes may need extra components.
 
 <details open>
 <summary>DeepSeek API</summary>
 
-Create an API key in the [DeepSeek console](https://platform.deepseek.com/api_keys). Under DeepSeek, tap 去设置, paste the key and tap 验证并获取模型. The box saves the key after validation.
+Create a key in the [DeepSeek console](https://platform.deepseek.com/api_keys). Tap 去设置, paste it and tap 验证并获取模型 to verify and save.
 
 </details>
+
+<a id="cli-workbuddy"></a>
 
 <details>
 <summary>WorkBuddy</summary>
 
-Tap 登录 WorkBuddy and use your Tencent account to authorize. On a single phone, open the authorization link and return after signing in.
+Tap 登录 WorkBuddy and sign in with your Tencent account. On a phone, follow the link and return.
 
 </details>
+
+<a id="cli-doubao"></a>
 
 <details>
 <summary>Doubao</summary>
 
-Tap 登录豆包 on a computer. Scan the code with the Doubao app and confirm. First startup can take a few minutes.
+Doubao on RK3528 uses an experimental third-party ARM64 port. If you trust that component, tap 登录豆包 on a computer. Scan the code with the Doubao app and confirm. First startup can take a few minutes.
+
+</details>
+
+<a id="cli-codex"></a>
+
+<details>
+<summary>Codex</summary>
+
+Tap 去登录. Use the device code and your ChatGPT account on the linked page, then return.
+
+</details>
+
+<a id="cli-claude"></a>
+
+<details>
+<summary>Claude Code</summary>
+
+Open Claude Code, enter an Anthropic API key and choose a model after verification.
+
+</details>
+
+<a id="cli-antigravity"></a>
+
+<details>
+<summary>Antigravity</summary>
+
+Use an eligible Google account on the authorization page. Paste the code back into Roomii and submit.
 
 </details>
 
 <details>
 <summary>Custom API</summary>
 
-Enter the OpenAI-compatible base URL and key if required. Tap 获取模型 to choose a model or enter its ID manually, then tap 保存.
+Enter the OpenAI-compatible base URL and key. Tap 获取模型 or enter a model ID, then tap 保存.
 
 </details>
 
@@ -72,7 +146,7 @@ Enter the OpenAI-compatible base URL and key if required. Tap 获取模型 to ch
 
 <a id="internet"></a>
 
-## 05 Set up your phone for remote access
+## 05 Use Roomii away from home (optional)
 
 Keep your box powered on and online. For full access away from home, get your permanent link, then follow the instructions for your phone. For chat only, skip to [messaging channels](#channels).
 
@@ -150,4 +224,4 @@ Each box connects to one channel. Assistant replies in the workspace also appear
 
 Keep codes, keys and private links safe. Model providers receive relevant content and may charge for use. cpolar relays remote traffic. The permanent link registers the box’s public key and public URL with NII.
 
-[Install it yourself](INSTALL.en.md) · [Report a problem](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/issues)
+[Install it yourself](INSTALL.en.md) · [Report a problem](https://github.com/NII-AI-Labs/roomii/issues)

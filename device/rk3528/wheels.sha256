@@ -24,7 +24,7 @@ fd0341b9dea133d187d7c5a2cd7e21ae6449a7b68ea8c2454f9cf77def11ec1b  wheels/charset
 85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30  wheels/cycler-0.12.1-py3-none-any.whl
 a352e7e428770286cc899e2542b6cdaedb2b4953ff269a210103ec58f6198a61  wheels/defusedxml-0.7.1-py2.py3-none-any.whl
 7bffd925d65168f85027d8da9af6bddab658135b840670a223589bc0c8ef02b2  wheels/distro-1.9.0-py3-none-any.whl
-361fe48ce7ef613adbe30f664e3765dd71029c6cb57427279eff8ad6df2eb211  wheels/edge_tts-7.2.8-py3-none-any.whl
+af0a696013273e8637d44fa3fc7b261d6a3f00f1a28de6994e053a34037b2953  wheels/edge_tts-7.4.2-py3-none-any.whl
 7a91720bc756843502c3b7504c77b8fe44217c85c537d85037f0f536151b2caa  wheels/et_xmlfile-2.0.0-py3-none-any.whl
 22199e232db1f211319e78da9a3eaea1ed18e1060d9c712d194f430a86cf68da  wheels/fastapi-0.167.0-py3-none-any.whl
 f670b443830b75aca3f00b75949efa20f4b2a80302ec7a21505c28dd54cffd43  wheels/fastjsonschema-2.22.3-py3-none-any.whl

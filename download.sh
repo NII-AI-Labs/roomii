@@ -2,9 +2,9 @@
 # Run from an empty download directory using a trusted copy of these tools.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd -P)
-tag=v0.3.0-rc.58
+tag=v0.3.0-rc.95
 mirror=https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community
-github=https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/download
+github=https://github.com/NII-AI-Labs/roomii/releases/download
 name=personal-agent-rk3528-full.tgz
 case ${1:-auto} in
   auto) sources=("$mirror" "$github") ;;

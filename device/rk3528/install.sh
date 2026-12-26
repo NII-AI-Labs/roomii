@@ -54,6 +54,9 @@ CHECK_BROWSER
 then
   echo 'AI 浏览器依赖检查未通过。工作台将继续安装。请检查 BROWSER_PATH 和完整版 Chromium，无屏设备还需安装 xvfb 和 xauth。' >&2
 fi
+if ! command -v ffmpeg >/dev/null || ! command -v ffprobe >/dev/null; then
+  echo '尚未检测到完整的音视频工具。请安装系统 ffmpeg 软件包并重启工作台。' >&2
+fi
 previous="$(readlink "$prefix/current" || true)"
 if [[ -f $unit ]]; then cp -p "$unit" "$release/previous.service"; fi
 getent group rk-agent-update >/dev/null || groupadd --system rk-agent-update

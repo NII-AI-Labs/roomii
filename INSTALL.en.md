@@ -14,26 +14,26 @@ On Debian or Armbian, these packages cover common system dependencies. The AI br
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y ca-certificates openssl bubblewrap util-linux curl fonts-noto-cjk chromium xvfb xauth libreoffice-impress
+sudo apt-get install -y ca-certificates openssl bubblewrap util-linux curl git ffmpeg fonts-noto-cjk chromium xvfb xauth libreoffice-impress
 ```
 
 Use the full package for your first install. It includes ARM64 Node.js, Python and pinned Python dependencies. A slim package requires an existing compatible environment with Node.js 22.16 or later.
 
 ## Verify and install
 
-The [official GitHub prerelease](https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/tag/v0.3.0-rc.58) and [Shanghai mirror](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/aladdin-install.sh) provide identical files. You can install without Git or a GitHub account. Run these commands in a new folder. Check the installer hash against this trusted guide before running it. OpenSSL 3 is required.
+The [official GitHub prerelease](https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.95) and [Shanghai mirror](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/aladdin-install.sh) provide identical files. You can install without Git or a GitHub account. Run these commands in a new folder. Check the installer hash against this trusted guide before running it. OpenSSL 3 is required.
 
 ```sh
 pkg=aladdin-install.sh
-curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/$pkg ||
-  curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://github.com/NII-AI-Labs/personal-agent-live-in-TV/releases/download/v0.3.0-rc.58/$pkg
-echo 'f450deaf1ee498c03e4679cfd728c4ca154614a1650fbf69163ad36f2b8af4e1  aladdin-install.sh' | sha256sum -c - &&
+curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/$pkg ||
+  curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://github.com/NII-AI-Labs/roomii/releases/download/v0.3.0-rc.95/$pkg
+echo '5e38acc81555427cec6785462afbf95345dc184f97e2a17fae0706dad9e39483  aladdin-install.sh' | sha256sum -c - &&
   bash aladdin-install.sh
 ```
 
 The script tries OSS, then GitHub on a failed download or verification. Use `bash aladdin-install.sh github` to force GitHub. For an offline install with system dependencies already installed, copy all four files below into one folder. Verify the script hash above, then run `bash aladdin-install.sh --offline`. Stop on any error. Read the license with `bash aladdin-install.sh --license`.
 
-[`aladdin-install.sh`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/aladdin-install.sh) · [`personal-agent-rk3528-full.tgz`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/personal-agent-rk3528-full.tgz) · [`personal-agent-rk3528-full.tgz.sha256`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/personal-agent-rk3528-full.tgz.sha256) · [`personal-agent-rk3528-full.tgz.sig`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/personal-agent-rk3528-full.tgz.sig)
+[`aladdin-install.sh`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/aladdin-install.sh) · [`personal-agent-rk3528-full.tgz`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/personal-agent-rk3528-full.tgz) · [`personal-agent-rk3528-full.tgz.sha256`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/personal-agent-rk3528-full.tgz.sha256) · [`personal-agent-rk3528-full.tgz.sig`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/personal-agent-rk3528-full.tgz.sig)
 
 Continue only if verification succeeds and you accept the [personal use license](PERSONAL-LICENSE.txt) (Chinese). The app is free for personal, noncommercial use. Internal business use, paid deployment, commercial delivery and sales of preinstalled devices require separate permission.
 
@@ -58,7 +58,7 @@ sudo apt-get install -y chromium xvfb xauth
 
 If `BROWSER_PATH` points to `headless_shell` or `chrome-headless-shell`, you can keep that setting for exports. The AI browser skips these binaries and looks for a full system installation of Chromium. For a custom installation, set `BROWSER_PATH` in `/etc/rk-personal-agent/runtime.env` to the absolute path of the full browser. The service reads this setting when it restarts during the update.
 
-From rc.9, go to **Settings → Device → Application updates** on the local network. Check for updates to query the signed preview feed, download the package, then confirm the restart. No periodic checks or forced installs. To update offline, download [the application package](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.58/aladdin-rk3528.pa-update) for a **newer** version from its release, then choose **Upload offline package**. This package upgrades rc.9 through rc.57 to rc.58.
+From rc.9, go to **Settings → Device → Application updates** on the local network. Check for updates to query the signed preview feed, download the package, then confirm the restart. No periodic checks or forced installs. To update offline, download [the application package](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/aladdin-rk3528.pa-update) for a **newer** version from its release, then choose **Upload offline package**. This package upgrades rc.9 through rc.94 to rc.95.
 
 Both paths verify the signature and SHA-256. Installation waits for you to retry if a task is pending. Keep the device powered. The service restores the previous application if the new one fails its startup check. This does not restore database changes. Updates leave firmware, network settings, Node and Python alone. Remote sessions cannot install updates.
 
@@ -86,7 +86,25 @@ Older provisioning services need a one-time upgrade with the full installer for 
 
 ## Connect your model
 
-In Settings → Model services (设置 → 模型服务), enter the API base URL, model name and key. Choose Save and test (保存并测试模型). Image generation and speech recognition have separate settings. Text-to-speech uses edge-tts and sends the selected text to Microsoft when enabled.
+Open **More → Settings → Model services**. [Sign in to an installed CLI or configure an API](GUIDE.en.md#model). With DeepSeek, enter your API key. For an OpenAI-compatible service, provide the base URL and any required key, then choose or enter a model ID.
+
+<a id="cli"></a>
+
+### CLI components for self-hosting
+
+New Roomii devices ship with five CLIs. The full package provides Roomii, Node.js and Python. Neither the full package nor an application update installs the separate third-party CLIs. An API works without them. If a CLI is missing, check these paths on the device. A CLI installed in a personal shell may be invisible to the system service.
+
+| CLI | Expected files under `/opt/rk-personal-agent/extra/` |
+| --- | --- |
+| Codex | `codex/bin/codex` + `codex/bin/codex-code-mode-host` |
+| Claude Code | `claude/bin/claude` + `claude/node_modules/@anthropic-ai/claude-agent-sdk/sdk.mjs` |
+| Antigravity | `antigravity/bin/agy` |
+| WorkBuddy | `workbuddy/node_modules/@tencent-ai/agent-sdk/` (SDK and bundled CodeBuddy CLI) |
+| Doubao | `doubao/bin/doubao` (experimental third-party ARM64 port with Roomii integration) |
+
+Use trusted, compatible builds and their required dependencies. The paths above describe how Roomii locates the components. An executable alone may be insufficient. Restart the workspace when idle after installation. Only authorize tools and providers you trust with project files and commands.
+
+Image generation and speech recognition have separate settings. Text-to-speech uses edge-tts and sends the selected text to Microsoft when enabled.
 
 Models, chat channels, external tools and remote access may transmit relevant data and incur fees. Review each service before enabling it. The workspace requires no platform account or online activation. Optional cpolar remote access is off by default. Change the initial device access code locally before configuring your cpolar token. The old remote password no longer works after this update. Devices still using the initial code retain their tunnel settings with remote access off. Change the code, then re-enable remote access. The app downloads the client on demand and routes remote traffic through the third-party service.
 
