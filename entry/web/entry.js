@@ -1242,6 +1242,31 @@ function launchWhenVisible() {
 }
 watchLampResume()
 startEntry()
+// The invitation works without the counter. Never delay discovery, fetch from
+// GitHub in a visitor's browser, or put a device identifier in the request.
+async function readStarCount() {
+  if (document.hidden || workspace || navigator.onLine === false) return
+  const counter = document.querySelector('#star-count')
+  if (!counter || !counter.parentElement.getClientRects().length) return
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 2500)
+  try {
+    const response = await fetch('/go/stars.json', {
+      credentials: 'omit', redirect: 'error', referrerPolicy: 'no-referrer',
+      priority: 'low', signal: controller.signal,
+    })
+    if (!response.ok) return
+    const { stars, updated } = await response.json()
+    if (!Number.isSafeInteger(stars) || stars < 0 || !Number.isSafeInteger(updated)) return
+    const age = Date.now() - updated
+    if (age < -300000 || age > 86400000) return
+    counter.textContent = stars.toLocaleString('en-US')
+    counter.hidden = false
+  } finally {
+    clearTimeout(timer)
+  }
+}
+window.addEventListener('load', () => readStarCount().catch(() => {}), { once: true })
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('/go/sw.js', { scope: '/go/', updateViaCache: 'none' }).catch(() => {
     // Installation and online access still work when offline storage is blocked.

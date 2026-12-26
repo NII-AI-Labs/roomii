@@ -358,7 +358,52 @@ dialog .action {
 #cancel { margin: 22px auto 0; padding: 12px 20px; font-size: 15px; color:#dad9d5; }
 [data-launch] .response { margin-top:24px; }
 #manage { font-size: 14px; }
+#community, #community a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+#community {
+  color: #c8c5bf;
+  font-size: 13px;
+  margin: 4px 12px 10px;
+  flex-wrap: wrap;
+}
+#community a {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #ffffff29;
+  border-radius: 24px;
+  background: #ffffff08;
+  color: #faf6ef;
+  font-weight: 600;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+#community svg {
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  fill: none;
+  color: #b5b4b1;
+}
+#community svg:first-child { color: #ff9567; }
+#community a:is(:hover, :active) { border-color: #ff956790; background: #ff73320f; }
+#community a:focus-visible { outline: 2px solid #ff9567; outline-offset: 4px; }
+#star-count {
+  border-left: 1px solid #ffffff30;
+  padding-left: 9px;
+  margin-left: 2px;
+  color: #e0ded8;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 349px) {
+  #community > span { display: none; }
+}
 @media (max-height: 540px) {
+  #community { display: none; }
   header { padding-top:12px; }
   main { padding:10px 16px; }
   .flow { max-width:124px; }

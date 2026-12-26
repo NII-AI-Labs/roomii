@@ -1,0 +1,21 @@
+[Unit]
+Description=Cache the public GitHub star count for the Roomii landing page
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=nii-entry-stars
+RuntimeDirectory=nii-entry-stars
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+UMask=0022
+ExecStart=/usr/bin/python3 -I -B /opt/nii-entry/current/refresh_stars.py
+TimeoutStartSec=20s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+CapabilityBoundingSet=
+MemoryMax=64M

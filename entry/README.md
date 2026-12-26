@@ -56,6 +56,12 @@
 - 停止隧道或关闭入口时盒子会尝试撤销登记。意外断网后最多 15 分钟停止解析。重新启用可沿用原链接。重置入口或清除配置将丢弃旧身份，旧链接不能再通过盒子校验。请勿将同一台设备的私钥复制到多台设备。
 - NII 暂时不可用时仍可使用本地工作台或当前 cpolar 地址。盒子会自动重试。若一直提示时间异常，请检查服务器和盒子的系统时间是否同步。
 
+## GitHub Star 邀请
+
+入口页底部有一个可选链接，点击后在新标签页打开 [Roomii 仓库](https://github.com/NII-AI-Labs/roomii)。点击仓库的 Star 即可支持项目。连接工作台无需登录 GitHub，也不检查用户是否点过 Star。链接不会携带固定入口、设备标识或来源地址。
+
+独立的定时任务每 30 分钟读取一次 GitHub 公开数据。浏览器只向入口站点获取 Star 数和更新时间。读取失败或缓存超过 24 小时时只保留链接。设备登记服务仍然只允许本机网络访问。
+
 ## 自行部署
 
 以下示例使用 Ubuntu、systemd 和 Caddy。需要一个受信任的 HTTPS 站点。请在本目录运行，先检查测试结果。只将 `web` 子目录作为网页根目录。
@@ -79,6 +85,20 @@ curl -fsS http://127.0.0.1:18463/go/api/health
 sudo caddy validate --config /etc/caddy/Caddyfile
 sudo systemctl reload caddy
 curl -fsS https://your-domain.example/go/api/health
+```
+
+如需显示 Star 数，在支持 systemd 的服务器上运行下列命令。切换入口版本目录时，请在新版本的 `web` 目录中也创建这个符号链接。定时任务只写自己的运行目录，无需 GitHub 令牌。
+
+```sh
+python3 -B -m unittest test_stars
+getent passwd nii-entry-stars >/dev/null || sudo useradd --system --no-create-home --shell /usr/sbin/nologin nii-entry-stars
+sudo install -m 644 refresh_stars.py /opt/nii-entry/current/
+sudo install -m 644 nii-entry-stars.service nii-entry-stars.timer /etc/systemd/system/
+sudo ln -sfn /run/nii-entry-stars/stars.json /opt/nii-entry/current/web/stars.json
+sudo systemctl daemon-reload
+sudo systemctl enable --now nii-entry-stars.timer
+sudo systemctl start nii-entry-stars.service
+curl -fsS https://your-domain.example/go/stars.json
 ```
 
 请保留 `/go/` 路径、站点配置中的 `manifest-src 'self'`、`worker-src 'self'` 和限定 cpolar HTTPS 子域名的 `frame-src`。仅替换静态文件会导致旧的内容安全策略拦截内嵌页面。部署新版静态资源时同步更新 `web/sw.js` 中的缓存版本及文件清单。离线缓存只覆盖入口页面及其静态资源。已安装的 Roomii 启动时优先从网络读取入口页面、样式、脚本和 Roomii 图案。如果某项启动请求超过 350 毫秒仍未完成，且本机已有对应缓存，Roomii 会使用缓存。地址查询、设备验证和工作台内容不会进入缓存。
