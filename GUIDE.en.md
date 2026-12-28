@@ -10,15 +10,15 @@ Have your phone and delivery card ready. Choose how to connect the box, then how
 
 ## 01 How will the box get online?
 
-**Ethernet (recommended)** Put the box beside your router. Connect it to a LAN port with an Ethernet cable, then plug in the power. Join the same router’s Wi-Fi on your phone.
+**Ethernet (recommended)** Connect the box to a LAN port on your router, then plug in the power. Join the router’s Wi-Fi on your phone.
 
-**Wi-Fi** If a cable would be awkward, power on the box. Find your home Wi-Fi password and the six-digit management code on your card.
+**Wi-Fi** Plug in the box. Have your Wi-Fi password and six-digit management code ready.
 
 <a id="network"></a>
 
 ## 02 How will you open the workspace?
 
-Under your connection type, open just one option. Android phones can also use a browser.
+On HarmonyOS, go to [setup with 卓易通](#harmony). For Android and iPhone, choose a method below.
 
 ### A · Ethernet
 
@@ -26,8 +26,8 @@ Under your connection type, open just one option. Android phones can also use a 
 <summary>Android app</summary>
 
 1. Join home Wi-Fi on your phone. [Install Roomii](https://nii-ai-labs.com/en/roomii/android/) (Android 10+) and open the app.
-2. Select the nearby box, check its ID against your card and tap 连接.
-3. No box listed? Tap 扫码添加设备 and scan **设备码** on the card. Choose 已联网，连接 if asked.
+2. Tap 添加设备 → 查找局域网设备. Check the ID and tap 添加, then 打开工作台.
+3. Can’t find it? Tap 扫码添加设备 and scan **设备码** on the box. If asked, tap 已联网，添加.
 
 </details>
 
@@ -44,10 +44,10 @@ Under your connection type, open just one option. Android phones can also use a 
 <details>
 <summary>Android app</summary>
 
-1. [Install Roomii](https://nii-ai-labs.com/en/roomii/android/) (Android 10+). Tap 扫码添加设备 and scan **设备码** on the card.
+1. [Install Roomii](https://nii-ai-labs.com/en/roomii/android/) (Android 10+). Tap 添加设备 → 扫码添加设备 and scan **设备码** on the bottom of the box.
 2. Choose 设置家庭 Wi-Fi → 连接盒子热点. Allow the temporary hotspot connection.
 3. Enter the **six-digit management code**. Tap 查看家庭 Wi-Fi, choose your network, enter its password and tap 连接家庭 Wi-Fi.
-4. When you see 配网成功, check your phone is back on home Wi-Fi and tap 打开工作台.
+4. At 配网成功, switch back to home Wi-Fi. Tap 连接工作台, then 打开工作台 on your device card.
 
 </details>
 
@@ -66,7 +66,27 @@ Under your connection type, open just one option. Android phones can also use a 
 
 Join Personal-Agent and scan 网页配网码. Verify the certificate fingerprint on your card before entering the management code. Copy the address under Ethernet (有线网络) or Wi-Fi. Switch back to home Wi-Fi and paste the address into your browser.
 
-<p align="center"><a href="docs/guide/address.png"><img src="docs/guide/address.png" width="288" alt="Copy your own workspace address. The address and QR code shown here are examples."></a></p>
+<p align="center"><a href="docs/guide/address.png"><img src="docs/guide/address.png" width="288" alt="Example address and QR code."></a></p>
+</details>
+
+<a id="harmony"></a>
+
+### HarmonyOS · Connect with 卓易通
+
+**Connect to the box’s hotspot for initial setup, even with Ethernet.** Scan the device code inside Roomii. Scanning it with WeChat or a browser may show a blank page or error `-105`.
+
+1. While online, [download the Roomii APK](https://nii-ai-labs.com/en/roomii/android/). Use 卓易通 to install or update to 0.4.3 or later. In WeChat, tap ··· → Open in Browser first.
+2. Open Roomii in 卓易通. Tap **添加设备 → 鸿蒙设备**.
+3. In Control Center, press and hold WLAN and join **Personal-Agent**. Stay connected if warned about internet access. If a setup page opens, return to Roomii.
+4. Tap **已连上热点，扫码继续**. Scan the device code on the bottom of the box, enter its **six-digit management code** and tap 下一步.
+5. **Already online?** Roomii reads the address automatically. Tap 重新读取地址 if you just plugged in Ethernet. **Not online yet?** Tap 设置家庭 Wi-Fi, select your home network, enter its password and tap 连接家庭 Wi-Fi.
+6. Switch the phone back to home Wi-Fi. If Roomii found the address, tap **已切回，连接工作台**. If two addresses appear, choose the one on your phone’s network. After a new Wi-Fi setup, tap **连接工作台**.
+7. In 我的设备, tap 打开工作台. Continue to step 03. Use the same device card next time.
+
+<details>
+<summary>Find the scan button</summary>
+
+<p align="center"><a href="docs/guide/harmony.png"><img src="docs/guide/harmony.png" width="288" alt="After joining the hotspot, return to Roomii and tap the orange scan button."></a></p>
 </details>
 
 <a id="unlock"></a>
@@ -148,40 +168,40 @@ Enter the OpenAI-compatible base URL and key. Tap 获取模型 or enter a model 
 
 ## 05 Use Roomii away from home (optional)
 
-Keep your box powered on and online. For full access away from home, get your permanent link, then follow the instructions for your phone. For chat only, skip to [messaging channels](#channels).
+Keep your box powered on and online. Enable remote access at home, then follow the steps for your phone. For chat only, skip to [messaging channels](#channels).
 
 <a id="remote"></a>
 
-### Copy your permanent NII link
+### Enable remote access
 
-1. On home Wi-Fi, make sure you’ve changed the default device access code. Sign in to [cpolar](https://www.cpolar.com/), verify your identity and copy the [dashboard token](https://dashboard.cpolar.com/auth).
-2. Under More → Settings → Remote access (更多 → 设置 → 远程访问), paste the token. Check 使用 NII 固定入口 and tap 开启远程访问.
-3. Under NII 固定入口, tap **Copy permanent link** (复制固定入口). Keep the full link, including everything after `#`.
+1. In the workspace, go to 更多 → 设置 → 设备. Change the default access code and remember the new one.
+2. Under 远程访问, tap [cpolar 官网](https://www.cpolar.com/) to register and verify your identity. Return and tap [验证页面获取 Token](https://dashboard.cpolar.com/auth). Sign in and copy your token.
+3. Paste the token in the workspace, check 使用 NII 固定入口 and tap 开启远程访问.
 
-Use your own NII link. The temporary cpolar address below it may change.
+When NII 固定入口 appears, continue below. This link stays the same when the temporary cpolar address changes.
 
 <details>
 <summary>Where is the permanent link?</summary>
 
-<p align="center"><a href="docs/guide/remote.png"><img src="docs/guide/remote.png" width="288" alt="Tap 复制固定入口 under the first address in your own workspace."></a></p>
+<p align="center"><a href="docs/guide/remote.png"><img src="docs/guide/remote.png" width="288" alt="The permanent NII link appears above the temporary cpolar address. Example only."></a></p>
 </details>
 
 <a id="install"></a>
 <a id="android"></a>
 
-### Android · Install the APK
+### Android and HarmonyOS · Use the same device card
 
-1. [Download Roomii for Android](https://nii-ai-labs.com/en/roomii/android/) in a browser and install it (Android 10+). In WeChat, tap ··· → Open in Browser.
-2. Tap 粘贴固定入口或输入 IP 地址, paste the full link and tap 连接工作台. On another screen, you can display your NII code and scan it with 扫码添加设备 in the app.
-3. Unlock with your **device access code**. The app remembers the last box you used.
+1. Use your existing card. New to Roomii? [Install the APK](https://nii-ai-labs.com/en/roomii/android/). On Android, find or scan the box under 添加设备. On HarmonyOS, use [卓易通](#harmony).
+2. On home Wi-Fi, open and unlock the workspace in the app. **Roomii saves the permanent link automatically.**
+3. In 我的设备, tap 管理 and check that 远程备用入口 shows 已保存. Away from home, tap 打开工作台 on the same card.
 
-At home, select a nearby device without opening a tunnel. To use the permanent link when away, select your local device by name and choose 在 App 中保存远程备用入口 in the workspace remote access settings.
+For manual IP entries, add the box by discovery or device code instead. To restore a removed link, open the local workspace in the app and tap 设置 → 远程访问 → 在 App 中保存远程备用入口.
 
 <a id="iphone"></a>
 
 ### iPhone · Add to Home Screen (PWA)
 
-1. Open [your permanent NII link](#remote) in Safari.
+1. Under [remote access](#remote), tap **复制固定入口**. Open the full link in Safari, including everything after `#`.
 2. Tap Share → Add to Home Screen. Leave Open as Web App on if shown, then tap Add.
 3. Open Roomii from the Home Screen. If asked, paste the same full link and tap 保存并使用. Unlock with your **device access code**.
 
@@ -212,9 +232,9 @@ Each box connects to one channel. Assistant replies in the workspace also appear
 
 **Only three model fields?** On older versions, enter the base URL, model ID and key and tap 保存并测试模型. For account sign-in, the box needs the WorkBuddy or Doubao component.
 
-**Can’t connect from outside?** Check the box is online. After a link reset, copy the new link to your phone.
+**Can’t connect from outside?** Check that the box is online. If you have your NII link but no saved card, tap 添加设备 → 输入连接地址 on Android and paste the full link, including everything after `#`. On iPhone, open it in Safari.
 
-**Which code?** In the app, scan 设备码 at home or the NII code for remote access. Use your phone camera for 网页配网码.
+**Scan failed on HarmonyOS?** Stay on the hotspot and allow camera and local network access in 卓易通. Under [鸿蒙设备](#harmony), tap 无法扫码？粘贴设备码链接 to paste the full device link with its certificate fingerprint.
 
 **Can’t find Add to Home Screen?** In Safari’s Share menu, scroll to Edit Actions. [Apple instructions](https://support.apple.com/guide/iphone/iphea86e5236/ios)
 

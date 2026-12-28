@@ -33,7 +33,7 @@
 
 <p align="center">
   <strong>Have a preinstalled box? <a href="GUIDE.en.md">Open the illustrated setup guide</a></strong> · <a href="https://nii-ai-labs.com/en/roomii/guide/">Read on the NII site</a> · <a href="https://nii-ai-labs.com/en/roomii/guide/roomii.pdf">Offline PDF</a><br>
-  <a href="GUIDE.en.md#wifi">First setup</a> · <a href="GUIDE.en.md#internet">05 Phone setup</a> · <a href="https://nii-ai-labs.com/en/roomii/android/">Android APK</a> · <a href="GUIDE.en.md#iphone">iPhone web app</a> · <a href="GUIDE.en.md#channels">Messaging channels</a>
+  <a href="GUIDE.en.md#wifi">First setup</a> · <a href="GUIDE.en.md#internet">05 Phone setup</a> · <a href="https://nii-ai-labs.com/en/roomii/android/">Android APK</a> · <a href="GUIDE.en.md#harmony">HarmonyOS · 卓易通</a> · <a href="GUIDE.en.md#iphone">iPhone web app</a> · <a href="GUIDE.en.md#channels">Messaging channels</a>
 </p>
 
 ![The workspace shows a task list, an illustrated cycling itinerary for Erhai Lake, and a conversation with a downloadable checklist](docs/assistant.png)
@@ -101,7 +101,7 @@ The box runs tasks, manages files and hosts the browser. **Your selected provide
 
 ## Get started
 
-**Preinstalled box** · Complete steps 01–04 in the [setup guide](GUIDE.en.md) for home use. Follow [step 05](GUIDE.en.md#internet) to use the Android app or iPhone web app remotely. For chat only, you can [connect a messaging channel](GUIDE.en.md#channels).
+**Preinstalled box** · Complete steps 01–04 in the [setup guide](GUIDE.en.md) for home use. On HarmonyOS, use 卓易通 and follow the [hotspot setup steps](GUIDE.en.md#harmony). See [step 05](GUIDE.en.md#internet) for remote access on Android, HarmonyOS and iPhone. For chat only, you can [connect a messaging channel](GUIDE.en.md#channels).
 
 **Installing the software yourself**
 
@@ -159,7 +159,7 @@ The AI browser connects directly from the box. The assistant and each task use t
 
 Conversations, files and settings live on the box. Your model provider receives the content it needs to process each request. If you enable image generation, transcription, text-to-speech, chat channels, web browsing or cpolar remote access, the corresponding services also receive relevant data. Fees may apply.
 
-The first time you set up cpolar under **Settings → Remote access**, the optional [NII entry](entry/README.md) is selected so you get both a stable bookmark and the current tunnel URL. Uncheck it before connecting to use cpolar alone. Existing installations can enable it manually. No NII account is required. The box registers its public key and current cpolar URL with the directory. Your access code and tunnel token stay off the directory. Bookmark the full link copied from Settings. After cpolar rotates the address, reopen the bookmark and unlock the box. Replace the bookmark if you reset the entry.
+The first time you set up cpolar under **Settings → Remote access**, the optional [NII entry](entry/README.md) is selected so you get both a stable bookmark and the current tunnel URL. Uncheck it before connecting to use cpolar alone. Existing installations can enable it manually. No NII account is required. The box registers its public key and current cpolar URL with the directory. Your access code and tunnel token stay off the directory. On Android or HarmonyOS, unlock the workspace in the app at home and check that 远程备用入口 shows 已保存 under 管理. In a browser, bookmark the full link copied from Settings. After cpolar rotates the address, reopen the bookmark and unlock the box. Replace the bookmark if you reset the entry.
 
 The [MIT license](LICENSE) covers the public tools, SDK, examples and developer documentation and permits commercial use. Third-party dependencies retain their own licenses. The [community application](PERSONAL-LICENSE.txt) core source is private. Product names, trademarks, icons, banners and screenshots are outside the tools’ MIT license.
 

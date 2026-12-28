@@ -33,7 +33,7 @@
 
 <p align="center">
   <strong>拿到预装盒子了？<a href="GUIDE.md">打开图文开箱手册</a></strong> · <a href="https://nii-ai-labs.com/roomii/guide/">在 NII 官网阅读</a> · <a href="https://nii-ai-labs.com/roomii/guide/roomii.pdf">离线 PDF</a><br>
-  <a href="GUIDE.md#wifi">首次设置</a> · <a href="GUIDE.md#internet">05 手机远程使用</a> · <a href="https://nii-ai-labs.com/roomii/android/">下载安卓 APK</a> · <a href="GUIDE.md#iphone">iPhone 添加到主屏幕</a> · <a href="GUIDE.md#channels">频道连接</a>
+  <a href="GUIDE.md#wifi">首次设置</a> · <a href="GUIDE.md#internet">05 手机远程使用</a> · <a href="https://nii-ai-labs.com/roomii/android/">下载安卓 APK</a> · <a href="GUIDE.md#harmony">鸿蒙 · 卓易通</a> · <a href="GUIDE.md#iphone">iPhone 添加到主屏幕</a> · <a href="GUIDE.md#channels">频道连接</a>
 </p>
 
 ![桌面工作台展示洱海骑行任务、可交互的手记和可下载的行前清单](docs/assistant.png)
@@ -101,7 +101,7 @@
 
 ## 开始使用
 
-**预装整机**　跟着[开箱手册](GUIDE.md)完成前四步，在家就能用。第 05 步介绍如何用 [安卓 App](GUIDE.md#android) 或 [iPhone 网页 App](GUIDE.md#iphone) 远程打开工作台。只需收发消息，可以直接[连接频道](GUIDE.md#channels)。
+**预装整机**　跟着[开箱手册](GUIDE.md)完成前四步，在家就能用。鸿蒙手机用卓易通安装 Roomii，按照[鸿蒙连接步骤](GUIDE.md#harmony)在 App 里扫盒底设备码。出门后可用[安卓或鸿蒙 App](GUIDE.md#android) 或 [iPhone 网页 App](GUIDE.md#iphone) 打开工作台。只需收发消息，可以直接[连接频道](GUIDE.md#channels)。
 
 **自行安装**
 
@@ -159,7 +159,7 @@ AI 浏览器通过盒子直接联网。助理和任务会在各自的浏览器�
 
 对话、文件和配置保存在盒子上。模型服务会收到执行任务所需的请求内容。图片生成、语音识别与朗读、聊天频道、联网浏览和 cpolar 远程访问会按启用情况把相关数据传给对应服务，可能产生费用。
 
-首次在本地「设置 → 远程访问」开启 cpolar 时，默认同时提供 [NII 固定入口](entry/README.md)，无需 NII 账号。可在提交前取消勾选。已有配置不会自动登记，可手动开启。开启后盒子向入口服务登记设备公钥和当前 cpolar 网址，不上传设备访问码或隧道令牌。请收藏「复制固定入口」获得的完整链接。cpolar 换址后重新打开收藏，再输入设备访问码。重置入口后请更新收藏。
+首次在本地「设置 → 远程访问」开启 cpolar 时，默认同时提供 [NII 固定入口](entry/README.md)，无需 NII 账号。可在提交前取消勾选。已有配置不会自动登记，可手动开启。开启后盒子向入口服务登记设备公钥和当前 cpolar 网址，不上传设备访问码或隧道令牌。安卓和鸿蒙用户可在家用 App 解锁本地工作台，确认「管理 → 远程备用入口」已保存。用浏览器时，请收藏「复制固定入口」获得的完整链接。cpolar 换址后重新打开收藏，再输入设备访问码。重置入口后请更新收藏。
 
 本仓库的工具源码、SDK、示例和开发文档采用 [MIT 许可](LICENSE)，可商用。第三方依赖遵循各自许可。仓库不含[社区应用](PERSONAL-LICENSE.txt)核心源码。产品名称、商标、图标、横幅和截图不在工具源码的 MIT 许可范围内。
 
