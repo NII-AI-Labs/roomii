@@ -2,7 +2,7 @@
 # Run from an empty download directory using a trusted copy of these tools.
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd -P)
-tag=v0.3.0-rc.95
+tag=v0.3.0-rc.96
 mirror=https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community
 github=https://github.com/NII-AI-Labs/roomii/releases/download
 name=personal-agent-rk3528-full.tgz

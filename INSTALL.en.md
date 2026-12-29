@@ -21,19 +21,19 @@ Use the full package for your first install. It includes ARM64 Node.js, Python a
 
 ## Verify and install
 
-The [official GitHub prerelease](https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.95) and [Shanghai mirror](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/aladdin-install.sh) provide identical files. You can install without Git or a GitHub account. Run these commands in a new folder. Check the installer hash against this trusted guide before running it. OpenSSL 3 is required.
+The [official GitHub prerelease](https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.96) and [Shanghai mirror](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.96/aladdin-install.sh) provide identical files. You can install without Git or a GitHub account. Run these commands in a new folder. Check the installer hash against this trusted guide before running it. OpenSSL 3 is required.
 
 ```sh
 pkg=aladdin-install.sh
-curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/$pkg ||
-  curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://github.com/NII-AI-Labs/roomii/releases/download/v0.3.0-rc.95/$pkg
-echo '5e38acc81555427cec6785462afbf95345dc184f97e2a17fae0706dad9e39483  aladdin-install.sh' | sha256sum -c - &&
+curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.96/$pkg ||
+  curl -fL --connect-timeout 10 --max-time 40 -o "$pkg" https://github.com/NII-AI-Labs/roomii/releases/download/v0.3.0-rc.96/$pkg
+echo 'cfa5e42fd69fd37351ca372089dded4807ec83723f94e3f9058ec48723af550a  aladdin-install.sh' | sha256sum -c - &&
   bash aladdin-install.sh
 ```
 
 The script tries OSS, then GitHub on a failed download or verification. Use `bash aladdin-install.sh github` to force GitHub. For an offline install with system dependencies already installed, copy all four files below into one folder. Verify the script hash above, then run `bash aladdin-install.sh --offline`. Stop on any error. Read the license with `bash aladdin-install.sh --license`.
 
-[`aladdin-install.sh`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/aladdin-install.sh) · [`personal-agent-rk3528-full.tgz`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/personal-agent-rk3528-full.tgz) · [`personal-agent-rk3528-full.tgz.sha256`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/personal-agent-rk3528-full.tgz.sha256) · [`personal-agent-rk3528-full.tgz.sig`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/personal-agent-rk3528-full.tgz.sig)
+[`aladdin-install.sh`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.96/aladdin-install.sh) · [`personal-agent-rk3528-full.tgz`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.96/personal-agent-rk3528-full.tgz) · [`personal-agent-rk3528-full.tgz.sha256`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.96/personal-agent-rk3528-full.tgz.sha256) · [`personal-agent-rk3528-full.tgz.sig`](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.96/personal-agent-rk3528-full.tgz.sig)
 
 Continue only if verification succeeds and you accept the [personal use license](PERSONAL-LICENSE.txt) (Chinese). The app is free for personal, noncommercial use. Internal business use, paid deployment, commercial delivery and sales of preinstalled devices require separate permission.
 
@@ -58,7 +58,7 @@ sudo apt-get install -y chromium xvfb xauth
 
 If `BROWSER_PATH` points to `headless_shell` or `chrome-headless-shell`, you can keep that setting for exports. The AI browser skips these binaries and looks for a full system installation of Chromium. For a custom installation, set `BROWSER_PATH` in `/etc/rk-personal-agent/runtime.env` to the absolute path of the full browser. The service reads this setting when it restarts during the update.
 
-From rc.9, go to **Settings → Device → Application updates** on the local network. Check for updates to query the signed preview feed, download the package, then confirm the restart. No periodic checks or forced installs. To update offline, download [the application package](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.95/aladdin-rk3528.pa-update) for a **newer** version from its release, then choose **Upload offline package**. This package upgrades rc.9 through rc.94 to rc.95.
+From rc.9, go to **Settings → Device → Application updates** on the local network. Check for updates to query the signed preview feed, download the package, then confirm the restart. No periodic checks or forced installs. To update offline, download [the application package](https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.96/aladdin-rk3528.pa-update) for a **newer** version from its release, then choose **Upload offline package**. This package upgrades rc.9 through rc.95 to rc.96.
 
 Both paths verify the signature and SHA-256. Installation waits for you to retry if a task is pending. Keep the device powered. The service restores the previous application if the new one fails its startup check. This does not restore database changes. Updates leave firmware, network settings, Node and Python alone. Remote sessions cannot install updates.
 
