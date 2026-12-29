@@ -25,10 +25,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.96"><img src="docs/download.svg" width="96" alt="下载社区版"></a>
+  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.97"><img src="docs/download.svg" width="96" alt="下载社区版"></a>
   <a href="INSTALL.md"><img src="docs/guide.svg" width="84" alt="安装指南"></a>
   <a href="https://nii-ai-labs.com/roomii/" title="在 Roomii 官网查看闲鱼购买入口"><img src="docs/xianyu.svg" width="98" alt="闲鱼购买成品"></a><br>
-  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.96">v0.3.0-rc.96 · 版本说明</a> · <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.96/aladdin-install.sh">国内下载安装器</a>
+  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.97">v0.3.0-rc.97 · 版本说明</a> · <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.97/aladdin-install.sh">国内下载安装器</a>
 </p>
 
 <p align="center">
@@ -106,7 +106,7 @@
 **自行安装**
 
 1. **检查系统**　盒子需要运行兼容的 ARM64 Linux。原厂 Android 不能直接安装。先看[设备要求和联网方式](INSTALL.md)。
-2. **下载并验签**　按[安装指南](INSTALL.md#验证和安装)安装 v0.3.0-rc.96。安装器优先从上海 OSS 下载，失败后自动尝试 GitHub。后续可在工作台[在线更新或上传离线包](INSTALL.md#更新应用)。
+2. **下载并验签**　按[安装指南](INSTALL.md#验证和安装)安装 v0.3.0-rc.97。安装器优先从上海 OSS 下载，失败后自动尝试 GitHub。后续可在工作台[在线更新或上传离线包](INSTALL.md#更新应用)。
 3. **接入模型**　[首次打开工作台](INSTALL.md#第一次进入工作台)后先更换访问码，再[登录已安装的 CLI 或配置 API](GUIDE.md#model)。
 
 社区版工作台和助理引擎是**闭源应用**，[个人非商业使用](PERSONAL-LICENSE.txt)免费。设备工具、安装脚本和 SDK 按 [MIT](LICENSE) 开源。

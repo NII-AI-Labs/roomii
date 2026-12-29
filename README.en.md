@@ -25,10 +25,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.96"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
+  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.97"><img src="docs/download-en.svg" width="96" alt="Download the Community Edition"></a>
   <a href="INSTALL.en.md"><img src="docs/guide-en.svg" width="84" alt="Install guide"></a>
   <a href="https://nii-ai-labs.com/en/roomii/" title="Find the Xianyu purchase link on the Roomii product page"><img src="docs/xianyu-en.svg" width="98" alt="Buy a preconfigured box on Xianyu"></a><br>
-  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.96">v0.3.0-rc.96 · Release notes</a> · <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.96/aladdin-install.sh">China mirror</a>
+  <a href="https://github.com/NII-AI-Labs/roomii/releases/tag/v0.3.0-rc.97">v0.3.0-rc.97 · Release notes</a> · <a href="https://huanneiquan-pub.oss-cn-shanghai.aliyuncs.com/releases/aladdin-community/v0.3.0-rc.97/aladdin-install.sh">China mirror</a>
 </p>
 
 <p align="center">
@@ -106,7 +106,7 @@ The box runs tasks, manages files and hosts the browser. **Your selected provide
 **Installing the software yourself**
 
 1. **Check your system.** You need compatible ARM64 Linux. Stock Android cannot run the installer. See [device and network requirements](INSTALL.en.md).
-2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.96. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).
+2. **Download and verify.** Follow the [installation guide](INSTALL.en.md#verify-and-install) for v0.3.0-rc.97. The installer tries the Shanghai mirror, then GitHub. Future releases support [online and offline updates](INSTALL.en.md#application-updates).
 3. **Connect a service.** [Open the workspace](INSTALL.en.md#open-the-workspace), change the access code, then [sign in to an installed CLI or configure an API](GUIDE.en.md#model).
 
 The workspace and assistant engine are **closed source** and free for [personal, noncommercial use](PERSONAL-LICENSE.txt). The device tools, installer and SDK are open source under the [MIT license](LICENSE).
